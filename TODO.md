@@ -83,21 +83,37 @@ Verified in the built page and then live: `/work/shop-tulu` (200, 47 332 bytes) 
 (`ERR_MODULE_NOT_FOUND` on the `~` alias in Vitest) and never deployed; it is left in place rather than
 deleted, so the failure stays visible. The fix is `vitest.config.ts` resolving `~` to `./app`.
 
-### 4. Three sibling sites have no analytics beacon
+### 4. ~~Three sibling sites have no analytics beacon~~ — CLOSED 2026-12-12
 
-Measured in the estate sweep: `useAnalyticsBeacon` + `analytics-beacon.client.ts` exist in **6** repos
-(betting-system, credit-wizard, dice-arena-prototype, marketing-gen, meti-site, trades-app/frontend).
-Absent in **Shop-Tulu, twitch-like-clone, Yack-Shack**.
+Shipped to **Shop-Tulu** (`f4af335`) and **Yack-Shack** (`d312336`): the composable copied from
+credit-wizard (path only, query stripped, no cookies, DNT + GPC honoured, `sendBeacon` with a
+`fetch(keepalive)` fallback) plus the `.client` plugin, and `runtimeConfig.public.analyticsBeaconUrl` so
+each deploy can point elsewhere. Both build; the client chunk carries `sendBeacon` + the DNT check and the
+runtime config carries the URL.
 
-**Action:** ship the composable + one plugin line to those three. **Awaiting your go** — the ledger's #6.
+**There were two sites, not three.** `twitch-like-clone` contains no source — only `.kiro` specs and a
+TODO — so there is nothing to add a beacon to.
 
-### 5. `ANALYTICS_BEACON_ORIGINS` must list every reporting host
+### 5. ~~`ANALYTICS_BEACON_ORIGINS` must list every reporting host~~ — MEASURED 2026-12-12
 
-The beacon endpoint fails closed (503) when the allowlist is empty, and the allowlist is a Worker secret
-the repository cannot read. Adding a client without adding its origin produces silence, not an error.
+The endpoint answers **503** when unconfigured and **403** when the origin is not listed, so the allowlist
+can be measured without reading the secret. Posted one beacon per estate origin (harness UA, so no fake
+pageview is written):
 
-**Action:** once item 4 lands, verify each reporting host is in the secret, then prove one beacon returns
-**204** from production and writes a row.
+| Origin | Status |
+|---|---|
+| shop-tulu · marketing-gen · credit-wizard · trading-bot-dxt (pages.dev) | **204** |
+| meti-site.onrender.com · skilled-trades-marketplace.vercel.app · sh1r00-dice-arena (workers.dev) | **204** |
+| **yack-shack.pages.dev** | **403 — not in the allowlist** |
+
+Seven of eight work. The 403 is the silent failure this item predicted: a browser cannot report its own
+rejected beacon. `ANALYTICS_BEACON_ORIGINS` appeared in **no** example file, which is why it read as
+unverifiable — it is documented in `.env.example` now (`ba90913`) with the format, the fail-closed
+consequence and the seven verified hosts.
+
+**Owner action, deferred by agreement:** Yack-Shack is not live, so adding the eighth host stays parked.
+Rewriting the secret blind is unsafe — the value cannot be read back, so a careless write could drop
+hosts that work today. The exact command and full list are in `.env.example`.
 
 ### 6. `/admin` per-site detail cannot show referrers or countries for beacon sites
 
@@ -131,24 +147,34 @@ quotes — those were never built. They are features needing facts, not thin cop
 mentioned, and two real quotes with attribution and permission. Anything invented here is exactly what the
 case studies were rewritten to stop making. Ledger #7.
 
-### 10. Netlify credits — re-check 14 Dec 2026
+### 10. ~~Netlify credits~~ — CLOSED 2026-12-12, no dashboard visit needed
 
-Free tier meters **credits**, not bandwidth: 15 per production deploy, 20 per GB, 2 per 10,000 requests.
-After deleting 30 sites (36 → 6), the remaining six sat at **150 / 300** with the cycle ending 21 Dec.
-Baseline present: `../.analytics-backups/netlify-credits-baseline-20261210.json` (609 bytes).
+Recorded as "the credited-usage counter is not readable by any API" after `/usage`, `/usage/credits`,
+`/billing` and `/insights/usage` all 404'd. **That conclusion was wrong**, and the miss was the search
+strategy, not the API: the number sits on the account object
+(`capabilities.credits = { included: 300, used: 0 }`), and the meter has its own working endpoint —
+**`GET /api/v1/accounts/{slug}/bandwidth`** → 200.
 
-**Action on 14 Dec:** compare the counter against the baseline. If it is climbing with no deploys, the
-drain is web requests and the six move to Cloudflare (unlimited bandwidth and requests on the free tier).
-Ledger #8.
+| When | Bytes served this period |
+|---|---|
+| 2026-12-10 dashboard baseline | 68,586,793 |
+| 2026-12-12T18:13Z | 69,114,278 |
+| 2026-12-12T21:35Z | **69,114,278** — byte-identical, `last_updated_at` 21:32Z |
 
-### 11. Seed and production disagree by exactly one row
+**The 30-site deletion worked.** Total growth since the baseline is 527,485 B (+0.77%), all of it before
+the deletion; the meter has not moved since. `credits.used` is **0 of 300**, `sites_with_usage_exceeded`
+is empty, period runs 21 Nov → 21 Dec.
 
-Measured 2026-12-12: `server/utils/database-init.ts` SEED holds **9** `kind: 'live'` rows, including
-**SH1R00 Portfolio**; the live `/api/works` returns **8 live + 1 upcoming + 12 templates = 21**, with no
-portfolio row. Harmless today, but it means the SEED is not a description of production.
+Six sites remain live (trades-markets, eliasmechanic, shiro-storefront, tulu-text, albertcustomz,
+writing-tool) and cost nothing measurable today. Removing them is optional hygiene now, not a credit
+problem — decision left with the owner.
 
-**Needs your call:** drop the self-entry from the SEED (recommended — a portfolio is not a portfolio
-piece, and it keeps the seed honest), or keep it and show the site as a card.
+### 11. ~~Seed and production disagree by exactly one row~~ — CLOSED 2026-12-12 (`472fc39`)
+
+`SH1R00 Portfolio` removed from the SEED. Verified: **SEED = 8 live rows**, production `/api/works` =
+**8 live + 1 upcoming + 12 templates = 21**. The row never existed in the live database, so nothing changed
+in production — only the document that claimed to describe it. A portfolio is not a portfolio piece.
+
 
 ### 12. ~~Three pages ship no `canonical`, and only one ships `hreflang`~~ — CLOSED 2026-12-12
 
