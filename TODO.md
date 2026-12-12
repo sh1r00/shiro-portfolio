@@ -77,8 +77,11 @@ Three decisions worth keeping:
   `npx nuxi build` renders the *old* body, because pages read `content.generated.json` (compiled by
   the `prebuild` hook). It cost a false "the renderer doesn't work" conclusion.
 
-Verified in the built page: `/work/shop-tulu` emits the figure with
-`srcset="/img/shop-tulu-480.webp 480w, …800w, …1280w"` and the caption text.
+Verified in the built page and then live: `/work/shop-tulu` (200, 47 332 bytes) emits the figure with
+`srcset="/img/shop-tulu-480.webp 480w, …800w, …1280w"`, a `<figcaption>`, and the same figure on
+`/es/work/shop-tulu`. Shipped as **v1.3.1** — `v1.3.0` is a tag whose Gates job **failed**
+(`ERR_MODULE_NOT_FOUND` on the `~` alias in Vitest) and never deployed; it is left in place rather than
+deleted, so the failure stays visible. The fix is `vitest.config.ts` resolving `~` to `./app`.
 
 ### 4. Three sibling sites have no analytics beacon
 
