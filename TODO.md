@@ -140,15 +140,16 @@ showed five hosts. Implemented 2026-12-12:
    composable now states exactly what is sent. **If any of them ever gains a banner, its text must name the
    referrer host.**
 
-### 7. `/agent-skills` notify-me — see **38** and **39**
+### 7. `/agent-skills` notify-me — see **39**
 
-Superseded: the parked entries at the end of this file carry the full state. Short version — there is no
-checkout, so there is nowhere for an address to go, and the page asks for an email instead.
+The parked entry at the end of this file carries the full state. Short version — there is no checkout, so
+there is nowhere for an address to go, and the page asks for an email instead.
 
-### 8. Dice Arena social sign-in — see **38**
+### 8. Dice Arena social sign-in — belongs to the Dice Arena repo
 
-Superseded by the parked entry at the end of this file. Short version — `providers` is empty, the UI renders
-no buttons, so nothing is broken; it is absent. Needed: your Google/Discord OAuth credentials.
+Recorded in `dice-arena-prototype/docs/fixes-and-known-issues.md`: symptom, cause, evidence it is not a
+regression, and the exact unblocking steps. `providers` is empty, the UI renders no buttons, so nothing is
+broken; it is absent. Needed: Google/Discord OAuth credentials, which only the account holder can create.
 
 ### 9. `/hire` — metrics now dated; quotes and collaborators still need facts
 
@@ -419,16 +420,6 @@ requires Babel 7), so it was removed entirely.
 
 Verified: lint **0 errors / 60 warnings**, typecheck **0 errors**, check:a11y **107 templates OK**,
 vitest **186/186**, build **exit 0**.
-
-### 38. Dice Arena social sign-in — parked by decision 2026-12-12
-
-`GET /api/auth/providers` returns `{"providers":[]}` and the sign-in UI renders its buttons from that response,
-so an empty list shows nothing and there is no dead end to remove. The code supports Google and Discord; the
-Worker holds only `BETTER_AUTH_SECRET`.
-
-**Parked deliberately.** Unblocking needs OAuth client IDs + secrets created under the owner's Google Cloud and
-Discord accounts. When they exist: add the two secrets to the die-arena Worker, redeploy, then confirm
-`/api/auth/providers` lists them and one real sign-in completes.
 
 ### 39. `/agent-skills` notify-me — parked until there is a checkout
 
