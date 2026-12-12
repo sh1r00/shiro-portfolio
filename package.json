@@ -58,7 +58,8 @@
     "check:images": "node scripts/check-images.mjs",
     "usage:cf": "node scripts/cf-usage.mjs",
     "usage:cf:quiet": "node scripts/cf-usage.mjs --quiet",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "check:icons": "node scripts/check-icons.mjs"
   },
   "browserslist": [
     "defaults",

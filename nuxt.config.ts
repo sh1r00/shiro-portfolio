@@ -222,7 +222,8 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap' },
+        // No Material Symbols stylesheet: icons are inline SVG (app/components/atoms/AIcon.vue).
+        // That font was 3,939 KB — 89% of the home page — to draw 13 glyphs (measured 2026-12-12).
       ],
     },
   },
