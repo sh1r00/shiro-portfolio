@@ -111,6 +111,19 @@ async function initializeDatabase(event: H3Event): Promise<void> {
   )`)
   await exec(event, `CREATE INDEX IF NOT EXISTS idx_site_paths_day ON analytics_site_paths (day)`)
 
+  // Referrers get their own table rather than another column: the path table's primary key is
+  // (site_key, day, path), and SQLite/Turso cannot widen a primary key with ALTER. A second rollup with the
+  // same grain plus the referrer host keeps the migration additive, which is the only kind this app does.
+  // Only the host is stored — never the full URL, so no query string and no lander path.
+  await exec(event, `CREATE TABLE IF NOT EXISTS analytics_site_referrers (
+    site_key TEXT NOT NULL,
+    day TEXT NOT NULL,
+    referrer TEXT NOT NULL,
+    hits INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (site_key, day, referrer)
+  )`)
+  await exec(event, `CREATE INDEX IF NOT EXISTS idx_site_referrers_day ON analytics_site_referrers (day)`)
+
   // Older databases predate the mode column; adding it is safe and idempotent.
   try {
     await exec(event, `ALTER TABLE analytics_site_reports ADD COLUMN mode TEXT NOT NULL DEFAULT 'report'`)

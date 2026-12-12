@@ -244,7 +244,8 @@
     "factLocationValue": "አሌክሳንድሪያ፣ ቨርጂኒያ · ለመሰደድ ዝግጁ፣ በርቀት ሥራ የተለመደ",
     "footerNote": "ከሰነድ ይልቅ ውይይት ይመርጣሉ? ከላይ ያለው ኢሜይል በቀጥታ ያገኘኛል።",
     "metaTitle": "ራስ ሚካኤልን ይቅጠሩ — ሙሉ ስታክ መሐንዲስ",
-    "metaDescription": "Nuxt፣ TypeScript፣ Node እና Cloudflare የሚገነባ ሙሉ ስታክ መሐንዲስ፣ ለእያንዳንዱ ጣቢያ የታተመ ኦዲት ያለው።"
+    "metaDescription": "Nuxt፣ TypeScript፣ Node እና Cloudflare የሚገነባ ሙሉ ስታክ መሐንዲስ፣ ለእያንዳንዱ ጣቢያ የታተመ ኦዲት ያለው።",
+    "proofMeasured": "የተለካው {date}"
   },
   "method": {
     "crumb": "ዘዴ",

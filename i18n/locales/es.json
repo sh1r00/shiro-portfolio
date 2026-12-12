@@ -244,7 +244,8 @@
     "factLocationValue": "Alexandria, VA · dispuesto a mudarme, trabajo en remoto por costumbre",
     "footerNote": "¿Prefieres una conversación a un documento? El correo de arriba me llega directamente.",
     "metaTitle": "Contrata a Ras Mikael — Ingeniero Full Stack",
-    "metaDescription": "Ingeniero full stack de aplicaciones Nuxt, TypeScript, Node y Cloudflare, con una auditoría publicada para cada sitio en producción."
+    "metaDescription": "Ingeniero full stack de aplicaciones Nuxt, TypeScript, Node y Cloudflare, con una auditoría publicada para cada sitio en producción.",
+    "proofMeasured": "medido el {date}"
   },
   "method": {
     "crumb": "Método",

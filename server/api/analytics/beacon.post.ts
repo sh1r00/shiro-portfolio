@@ -51,7 +51,7 @@ export default defineEventHandler(async (event) => {
     return null
   }
 
-  let body: { path?: unknown } = {}
+  let body: { path?: unknown, referrer?: unknown } = {}
   try {
     const raw = await readBody(event)
     // text/plain carries a JSON string because navigator.sendBeacon cannot send application/json cross-origin
@@ -65,6 +65,20 @@ export default defineEventHandler(async (event) => {
   // request cannot fill the table with a megabyte of text.
   const rawPath = typeof body.path === 'string' ? body.path : '/'
   const path = (rawPath.split('?')[0] || '/').slice(0, 120)
+
+  // Referrer host, if the sibling chose to send one. `document.referrer` is the previous page; only its host
+  // is kept, so an internal page-to-page hop is filtered out below and no path or query string is stored.
+  let referrerHost = ''
+  if (typeof body.referrer === 'string' && body.referrer) {
+    try {
+      referrerHost = new URL(body.referrer).host.toLowerCase().slice(0, 120)
+    } catch {
+      referrerHost = ''
+    }
+  }
+  // An internal hop is not a referrer a reader would recognise; counting it as one would inflate the host's own
+  // name to the top of every site's list.
+  if (referrerHost === host) referrerHost = ''
 
   const day = new Date().toISOString().slice(0, 10)
   const now = new Date().toISOString()
@@ -89,6 +103,17 @@ export default defineEventHandler(async (event) => {
      ON CONFLICT (site_key, day, path) DO UPDATE SET hits = hits + 1`,
     [host, day, path],
   )
+
+  // Referrers are optional: a client that sends none still counts pageviews and paths exactly as before.
+  if (referrerHost) {
+    await run(
+      event,
+      `INSERT INTO analytics_site_referrers (site_key, day, referrer, hits)
+       VALUES (?, ?, ?, 1)
+       ON CONFLICT (site_key, day, referrer) DO UPDATE SET hits = hits + 1`,
+      [host, day, referrerHost],
+    )
+  }
 
   // 204: the browser has nothing to do with the answer, and a body would be bytes nobody reads.
   setResponseStatus(event, 204)

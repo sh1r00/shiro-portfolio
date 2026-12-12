@@ -7,6 +7,8 @@ export interface HireProof {
   metric: string
   metricLabel: string
   blurb: string
+  /** ISO date the number was measured. Every value here appears with this date in the case study. */
+  measured: string
 }
 
 export const hireProof: HireProof[] = [
@@ -17,6 +19,7 @@ export const hireProof: HireProof[] = [
     metric: '0.142s',
     metricLabel: 'median server response, 439ms to interactive',
     blurb: 'AI campaign generator with pay-per-run credits: research pipeline, credit metering, transactional email and error monitoring.',
+    measured: '2026-12-10',
   },
   {
     slug: 'dice-arena',
@@ -25,6 +28,7 @@ export const hireProof: HireProof[] = [
     metric: '0.0035',
     metricLabel: 'layout shift, against a 0.1 failure line',
     blurb: 'Turn-based PvP game — matchmaking, character stats and authenticated sessions on edge compute talking to Postgres.',
+    measured: '2026-12-10',
   },
   {
     slug: 'skilled-trades',
@@ -33,6 +37,7 @@ export const hireProof: HireProof[] = [
     metric: '0.113s',
     metricLabel: 'median time to first byte, 27-URL sitemap',
     blurb: 'Two-sided marketplace for trade services: server-rendered listings for search, filtered search and state on the client.',
+    measured: '2026-12-10',
   },
   {
     slug: 'yieldgrid-research',
@@ -41,5 +46,6 @@ export const hireProof: HireProof[] = [
     metric: '302',
     metricLabel: 'pages declared in a sitemap that actually resolves',
     blurb: 'Betting-analysis platform with live prices, four calculators and closing-line-value tracking, behind a deny-by-default content policy.',
+    measured: '2026-12-10',
   },
 ]

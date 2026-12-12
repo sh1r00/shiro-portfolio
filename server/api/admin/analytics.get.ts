@@ -143,6 +143,26 @@ export default defineEventHandler(async (event) => {
     else if (!latest) latestBySite.set(key, { day: null, paths: list, referrers: [], devices: [], countries: [], vitals: {} })
   }
 
+  // Same merge for referrers. Before this existed, a beacon site's `referrers` was always `[]` and the admin
+  // tab showed an empty list where a reporting site showed five hosts — the column was honest but useless.
+  const referrerRows = await all(
+    event,
+    "SELECT site_key, day, referrer, hits FROM analytics_site_referrers WHERE day >= ? ORDER BY day DESC, hits DESC",
+    [new Date(now - 30 * day).toISOString().slice(0, 10)],
+  )
+  const beaconReferrers = new Map<string, Array<{ label: string, count: number }>>()
+  for (const row of referrerRows) {
+    if (!beaconReferrers.has(row.site_key)) beaconReferrers.set(row.site_key, [])
+    const list = beaconReferrers.get(row.site_key)!
+    if (list.length < 5) list.push({ label: row.referrer, count: Number(row.hits) || 0 })
+  }
+  for (const [key, list] of beaconReferrers) {
+    if (!list.length) continue
+    const latest = latestBySite.get(key)
+    if (latest) latest.referrers = list
+    else latestBySite.set(key, { day: null, paths: [], referrers: list, devices: [], countries: [], vitals: {} })
+  }
+
   const STALE_DAYS = 7
   const staleBefore = new Date(now - STALE_DAYS * day).toISOString().slice(0, 10)
   const sites = siteRows.map((row) => ({

@@ -115,37 +115,55 @@ consequence and the seven verified hosts.
 Rewriting the secret blind is unsafe — the value cannot be read back, so a careless write could drop
 hosts that work today. The exact command and full list are in `.env.example`.
 
-### 6. `/admin` per-site detail cannot show referrers or countries for beacon sites
+### 6. `/admin` referrers for beacon sites — collector DONE, senders pending
 
-Only the server-to-server ingest carries them; the beacon payload is `{ path }` by design (no cookies, no
-IP, no visitor id). Cosmetic for now — `visitors` stays 0 rather than becoming an invented number.
+The beacon payload was `{ path }` only, so a beacon site's `referrers` was always `[]` while a reporting site
+showed five hosts. Implemented 2026-12-12:
 
-**Action:** add a referrer/country field to the beacon payload before promising those columns.
+- **Schema** — a second rollup, `analytics_site_referrers (site_key, day, referrer, hits)`. Its own table
+  because the path table's primary key is `(site_key, day, path)` and SQLite/Turso cannot widen a primary key
+  with `ALTER`; additive migrations only.
+- **Ingest** — `body.referrer` is parsed to a **host**, clamped to 120 chars, and dropped when it equals the
+  reporting site's own host (an internal hop is not a referral, and counting it would put the site's own name
+  at the top of its list). A client that sends nothing behaves exactly as before.
+- **Read** — the top 5 hosts merge into the same `{ label, count }` shape the reporting sites already use, so
+  the admin tab needed no change.
 
-### 7. `/agent-skills` notify-me is blocked on payments
+**Two slices remain, both on the sending side:**
 
-Measured: `app/data/agentSkills.json` still has `"marketplaceUrl": "#"`, and there is nowhere to store an
-address (no Nitro route + KV/D1). Decided 2026-12-07: the enquiry CTA ships as a mailto to
-joedoe98210@gmail.com; notify-me waits for a real checkout. Still the right call — an address with nowhere
-to go is worse than asking for an email.
+1. `useAnalyticsBeacon.ts` sends `referrer: document.referrer`. Done in **Shop-Tulu** and **Yack-Shack**
+   (disclosure comment updated too). The other six beacon sites — betting-system, credit-wizard,
+   dice-arena-prototype, marketing-gen, meti-site, trades-app — still send `{ path }` and will keep showing an
+   empty referrer list until they are updated.
+2. Consent text. These sites run **no consent banner by design** (no cookie, no identifier, no IP); a referrer
+   host does not change that, since it identifies a site rather than a person. The disclosure comment in each
+   composable now states exactly what is sent. **If any of them ever gains a banner, its text must name the
+   referrer host.**
 
-### 8. Dice Arena social sign-in is unconfigured in production
+### 7. `/agent-skills` notify-me — see **38** and **39**
 
-Measured 2026-12-12: `GET https://sh1r00-dice-arena.rasisg.workers.dev/api/auth/providers` →
-`{"providers":[]}`, HTTP 200. The code supports Google and Discord; the Worker holds only
-`BETTER_AUTH_SECRET`. Pre-existing, not introduced by the 2026-12-08 redeploy.
+Superseded: the parked entries at the end of this file carry the full state. Short version — there is no
+checkout, so there is nowhere for an address to go, and the page asks for an email instead.
 
-**Blocked on:** Google/Discord client IDs + secrets — only you can create them. Ledger #7.
+### 8. Dice Arena social sign-in — see **38**
 
-### 9. `/hire` is thinner than it reads
+Superseded by the parked entry at the end of this file. Short version — `providers` is empty, the UI renders
+no buttons, so nothing is broken; it is absent. Needed: your Google/Discord OAuth credentials.
 
-Measured: the page is `OHireHero` + `OHireProof` + `OHireFacts`. The four proof metrics exist and are
-defensible, but they carry **no measurement date**; there is **no** collaborators block and **no** client
-quotes — those were never built. They are features needing facts, not thin copy to pad.
+### 9. `/hire` — metrics now dated; quotes and collaborators still need facts
 
-**Blocked on:** the facts themselves — dated measurements, names/roles of people who agreed to be
-mentioned, and two real quotes with attribution and permission. Anything invented here is exactly what the
-case studies were rewritten to stop making. Ledger #7.
+Done 2026-12-12 (decision 2B): every proof card carries a **measurement date** — `2026-12-10`, which is the
+date each number is given in its own case study (`app/data/content.generated.json`), not a new claim.
+`hireProof.ts` gained a `measured` field and `OHireProof` renders it under the metric label; the string is a
+key in all three locales (`hire.proofMeasured`).
+
+Still missing, and still needing facts only the owner holds:
+
+- **Two client quotes** with attribution and permission.
+- **A collaborators block** — names, roles, and consent to be named.
+
+Anything invented here is exactly what the case studies were rewritten to stop doing, so these stay absent
+rather than plausible.
 
 ### 10. ~~Netlify credits~~ — CLOSED 2026-12-12, no dashboard visit needed
 
@@ -401,3 +419,22 @@ requires Babel 7), so it was removed entirely.
 
 Verified: lint **0 errors / 60 warnings**, typecheck **0 errors**, check:a11y **107 templates OK**,
 vitest **186/186**, build **exit 0**.
+
+### 38. Dice Arena social sign-in — parked by decision 2026-12-12
+
+`GET /api/auth/providers` returns `{"providers":[]}` and the sign-in UI renders its buttons from that response,
+so an empty list shows nothing and there is no dead end to remove. The code supports Google and Discord; the
+Worker holds only `BETTER_AUTH_SECRET`.
+
+**Parked deliberately.** Unblocking needs OAuth client IDs + secrets created under the owner's Google Cloud and
+Discord accounts. When they exist: add the two secrets to the die-arena Worker, redeploy, then confirm
+`/api/auth/providers` lists them and one real sign-in completes.
+
+### 39. `/agent-skills` notify-me — parked until there is a checkout
+
+`app/data/agentSkills.json` still has `"marketplaceUrl": "#"`, and there is nowhere to store an address (no
+Nitro route plus KV/D1 on that path). Decided 2026-12-07: the enquiry CTA ships as a mailto; notify-me waits
+for a real checkout rather than collecting addresses into nowhere.
+
+**Parked deliberately.** Unblocking needs a payment path (Stripe/Checkout) and somewhere durable to store the
+list — a decision to make when the skill pack goes on sale, not before.

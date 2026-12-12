@@ -24,6 +24,9 @@ const { t } = useI18n()
           <span class="text-2xl font-bold tabular-nums text-[var(--md-sys-color-primary)]">{{ item.metric }}</span>
         </div>
         <p class="mt-0.5 text-xs text-[var(--md-sys-color-on-surface-variant)]">{{ item.metricLabel }}</p>
+        <p class="mt-1 text-[11px] font-mono uppercase tracking-wide text-[var(--md-sys-color-on-surface-variant)]">
+          {{ t('hire.proofMeasured', { date: item.measured }) }}
+        </p>
         <p class="mt-2 text-sm leading-relaxed text-[var(--md-sys-color-on-surface)]">{{ item.blurb }}</p>
         <p class="mt-2 text-xs font-mono text-[var(--md-sys-color-on-surface-variant)]">{{ item.stack }}</p>
         <span class="mt-2 inline-block text-sm font-semibold text-[var(--md-sys-color-primary)] group-hover:underline">
