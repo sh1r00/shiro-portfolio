@@ -8,7 +8,15 @@
 
 ## Open
 
-### 1. ~~The `/es` and `/am` routes are not prerendered~~ — CLOSED 2026-12-12
+### 1. ~~The `/es` and `/am` routes are not prerendered~~ — CLOSED 2026-12-12 (`bba3585`, tag `v1.1.0`)
+
+Live after the release, measured against production rather than the build: `/` **200 in 0.192 s with
+`CF-Cache-Status: HIT`** (was 0.71 s rendered per request), `/es` 0.294 s, `/am` 0.307 s, and all of
+`/work/shop-tulu`, `/blog`, `/hire`, `/sitemap.xml`, `/robots.txt` 200. A headless browser pass on all
+three home routes: `__vue_app__` mounted, **zero console errors** (so the meta CSP's hashes are
+correct — a wrong hash would have logged a CSP violation and blocked hydration), and 9 external
+project links present, i.e. the grid really rendered from the snapshot.
+
 
 Fixed, and it was worth more than the locale variants: **`/` is prerendered too, in all three
 locales** (78 routes, up from 22). `nitro.prerender.routes` is now generated from one `LOCALES` array
