@@ -337,31 +337,41 @@ build exit 0.
 regex that pairs a label with "the next control" will pair it with a control inside a `v-for` and invent a
 `for` that points at nothing. Scan with `\sfor="`, and check association *inside* the label, not after it.
 
-### 37. marketing-gen cannot have a lint gate yet — typescript-eslint does not support TS 7
+### 37. ~~marketing-gen cannot have a lint gate yet~~ — CLOSED 2026-12-12, as three gates
 
-Attempted 2026-12-12, alongside giving shiro-portfolio the same gate. `npm i -D eslint@9.28.0
-@nuxt/eslint-config@1.15.2 eslint-config-prettier eslint-plugin-vuejs-accessibility` installs cleanly and
-then the gate refuses to load:
+`@typescript-eslint/parser` refuses to load against TS >= 7, and marketing-gen compiles with
+**typescript 7.0.2** — it throws at `require('typescript')` with no bypass (`if (versionMajor >= 7)
+throw`), upstream typescript-eslint#10940. That kills every config built on `@nuxt/eslint-config`,
+including after upgrading to 1.17.0.
 
-```
-typescript-eslint does not support TS 7.0.
-ESLint: 9.28.0
-Error: typescript-eslint does not support TS 7.0.
-    at Object.<anonymous> (.../@typescript-eslint/parser/dist/index.js:49:11)
-```
+Babel was tried and cannot do it either, measured against Babel 8: `@babel/preset-typescript` keys off
+the file extension and never applies to a `.vue` filename (even with `allExtensions`, and
+`@babel/eslint-parser` overwrites `babelOptions.filename` with the real one), `@babel/plugin-syntax-typescript`
+is shadowed by the parser's default JSX mode, and forcing `ecmaFeatures.jsx: false` does not help. 120
+files failed on the first `defineProps<{ … }>()`. Babel 8 also broke the PWA build (`workbox-build`
+requires Babel 7), so it was removed entirely.
 
-marketing-gen is on **typescript 7.0.2**. Upgrading `@nuxt/eslint-config` to the current 1.17.0 does not
-help — the check is in `@typescript-eslint/parser` itself, and upstream support is tracked in
-typescript-eslint#10940. The alternatives were both worse than waiting: pinning the app's TypeScript back
-to 5.x to satisfy a linter, or dropping the TypeScript parser and having the gate fail to parse every
-`<script setup lang="ts">`.
+**The working split — the version problem stops mattering because no single tool touches both:**
 
-The manifest was reverted, so marketing-gen still has no lint command. Its six label defects are fixed
-(`917a6de`) and its own gates (vitest 186/186, build) pass.
+| Gate | Command | What it covers |
+|---|---|---|
+| JavaScript | `npm run lint` | `eslint` + `@eslint/js` over `.js/.mjs/.cjs`. espree, no TypeScript, no Babel |
+| TypeScript | `npm run typecheck` | `tsc --noEmit -p .nuxt/tsconfig.json` — run by the project's **own** compiler, so it is correct by construction at any TS version |
+| Templates | `npm run check:a11y` | `scripts/check-a11y.mjs`, `@vue/compiler-sfc` template AST: no `<label>` without `for`/nesting, no `for=` pointing at a missing id |
 
-**Revisit when** typescript-eslint ships TS 7 support — then it is a 20-minute copy of
-`shiro-portfolio/eslint.config.mjs`, which is committed and working (`5122f62`).
+`npm run verify` chains all three.
 
-Meanwhile the a11y rules still reach marketing-gen indirectly: the defect class is documented in the
-`vue-best-practices` skill, and the orphan check (`@vue/compiler-sfc`) runs without the TypeScript
-parser at all.
+**What the first real run found** — six defects, all invisible before:
+
+- `Boom` used twice in `hapi-server/plugins/openai/openai.controller.js` with **no import**: two
+  validation paths threw `ReferenceError` instead of returning 400. `@hapi/boom` was already a dependency.
+- 3 scripts calling `launch()` with no import (portfolio, same day).
+- **9 TypeScript errors** that no gate had ever reported: a `Headers`-to-`Record` cast that could not
+  work, `tsc`-visible `undefined` indexing in two stores, `scrub()` returning `unknown` into
+  `string | undefined` fields, the removed `lazy` option in `@nuxtjs/i18n` v10, and an h3 v2
+  `setHeader` called with the v1 signature.
+- The a11y scanner's own false positives (bound `:for=`, slot-supplied controls) — fixed in the scanner,
+  not by weakening the check.
+
+Verified: lint **0 errors / 60 warnings**, typecheck **0 errors**, check:a11y **107 templates OK**,
+vitest **186/186**, build **exit 0**.
