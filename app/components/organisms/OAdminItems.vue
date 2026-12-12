@@ -75,31 +75,31 @@ onMounted(() => loadItems())
       <h2 class="mb-4 font-semibold">{{ editing ? 'Edit' : 'Add' }} item</h2>
       <div class="grid gap-3 sm:grid-cols-2">
         <div>
-          <label class="mb-1 block text-sm font-medium">Title</label>
-          <input v-model="form.title" type="text" required class="w-full rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] px-3 py-2" />
+          <label for="item-title" class="mb-1 block text-sm font-medium">Title</label>
+          <input id="item-title" v-model="form.title" type="text" required class="w-full rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] px-3 py-2" />
         </div>
         <div>
-          <label class="mb-1 block text-sm font-medium">URL</label>
-          <input v-model="form.url" type="url" required placeholder="https://…" class="w-full rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] px-3 py-2" />
+          <label for="item-url" class="mb-1 block text-sm font-medium">URL</label>
+          <input id="item-url" v-model="form.url" type="url" required placeholder="https://…" class="w-full rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] px-3 py-2" />
         </div>
         <div>
-          <label class="mb-1 block text-sm font-medium">Thumbnail (upload or path)</label>
+          <label for="item-thumbnail" class="mb-1 block text-sm font-medium">Thumbnail (upload or path)</label>
           <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" :disabled="uploading" class="w-full rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] px-3 py-2 text-sm file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[var(--md-sys-color-primary-container)] file:px-3 file:py-1 file:text-[var(--md-sys-color-on-primary-container)]" @change="handleUpload" />
-          <input v-model="form.thumbnail" type="text" placeholder="/img/name.png (or auto-filled on upload)" class="mt-2 w-full rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] px-3 py-2 text-sm" />
+          <input id="item-thumbnail" v-model="form.thumbnail" type="text" placeholder="/img/name.png (or auto-filled on upload)" class="mt-2 w-full rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] px-3 py-2 text-sm" />
           <img v-if="form.thumbnail" :src="form.thumbnail" alt="Thumbnail preview" class="mt-2 h-20 w-auto rounded-lg object-cover" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="mb-1 block text-sm font-medium">Kind</label>
-            <select v-model="form.kind" class="w-full rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] px-3 py-2">
+            <label for="item-kind" class="mb-1 block text-sm font-medium">Kind</label>
+            <select id="item-kind" v-model="form.kind" class="w-full rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] px-3 py-2">
               <option value="template">Template</option>
               <option value="live">Live</option>
               <option value="upcoming">Upcoming</option>
             </select>
           </div>
           <div>
-            <label class="mb-1 block text-sm font-medium">Sort order</label>
-            <input v-model="form.sort_order" type="number" class="w-full rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] px-3 py-2" />
+            <label for="item-sort-order" class="mb-1 block text-sm font-medium">Sort order</label>
+            <input id="item-sort-order" v-model="form.sort_order" type="number" class="w-full rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] px-3 py-2" />
           </div>
         </div>
       </div>

@@ -195,35 +195,40 @@ being simulated — Playwright's `hasTouch` does not emulate hover, it needs CDP
 `Emulation.setEmulatedMedia`. The audit currently tests the same device class twice and calls it two.
 
 
-### 14. Playwright never runs in CI
+### 14. ~~Playwright never runs in CI~~ — CLOSED 2026-12-12
 
-Measured 2026-12-12: `.github/workflows/deploy.yml` runs typecheck, unit tests, crawl-surface and link
-checks — `npm run test:e2e` appears nowhere. The suite therefore runs only when someone remembers,
-which is the same class of failure the deploy workflow was written to fix (see ~§9).
+The suite now runs against **the real runtime**. `.github/workflows/e2e.yml` builds the Cloudflare
+artefact, writes the bindings to `.output/server/.dev.vars`, starts
+`wrangler dev --persist-to $RUNNER_TEMP/wrangler-state`, waits for the first 200, then runs Playwright
+with `E2E_BASE_URL`. Scheduled + dispatch only until it has gone green once, so a red run cannot block
+a release.
 
-**Attempted and withdrawn, with the reason measured.** A CI job was wired and then removed the same
-hour: the obvious host — `NITRO_PRESET=node-server` build served by `node .output/server/index.mjs` —
-**404s every prerendered path** (`/work/shop-tulu`, and `/admin/login`), while `/` answers 200. The node
-preset does not serve `publicAssets` the way the Cloudflare `assets` binding does, so a suite run
-against it fails on pages that are live and correct in production. Shipping that would have produced a
-permanently red gate, which is worse than no gate.
+**Why the two obvious hosts were wrong** (both measured before writing the job):
 
-The two viable targets, in order of fidelity:
+| Host | Result |
+|---|---|
+| `node .output/server/index.mjs` (node preset) | `/` 200, but **404 on every prerendered path** (`/work/shop-tulu`, `/admin/login`) — the node preset does not serve `publicAssets` the way the `assets` binding does |
+| `npm run dev` | faithful for routing, but not the artefact that ships |
+| **`wrangler dev` on the built Worker** | `/` `/hire` `/work/shop-tulu` **200**, `/api/works` **200 with real Turso rows**, `/admin` **302**, `/admin/login` **200** |
 
-1. **`npx wrangler --config .output/server/wrangler.json dev`** — the real workerd runtime. Needs the
-   env passed as wrangler vars (TURSO_*, NUXT_ADMIN_*), which is the only fiddly part.
-2. **`npm run dev`** — SSR from source, faithful for routing, slow on cold routes.
+**A production-latent bug fell out of it.** `wrangler dev` answered 500 on every DB route while
+production was fine. Cause: `server/utils/runtime-env.ts` read `event.req.runtime.cloudflare.env`, a
+shape nothing sets — Nitro 2.13.5 puts the context on `event.context.cloudflare`. Every lookup was
+silently falling through to `process.env`, which under `nodejs_compat` v1 happens to be populated in
+production. The site worked for a reason the code did not describe, and any change to the compat flags
+would have taken the database with it. Both shapes are read now, context first.
 
-Also measured while trying: the three specs in `tests/e2e/smoke.spec.ts` were written against a
-different admin behaviour than the app has. Live `/admin` answers **302** to `/admin/login` and
-`/admin/login` serves the form (`#username` present), so the specs' assumptions are right in
-production — they only fail against the node build, which is what pointed at the host rather than the
-app. **No spec was changed**, because the failure was not in the spec.
+**A real a11y defect fell out of the first suite run.** 2 of 3 passed; the third failed on
+`getByLabel('Title')` because `OAdminItems.vue` had five `<label>` elements with no `for` and inputs
+with no `id`. All five are associated now, verified with `@vue/compiler-sfc` (5 labels, 0 unassociated,
+template compiles) — note this repo has **no lint gate**, which is why nothing had caught it.
 
-
-## Closed — with the evidence
-
-Kept, not deleted: each of these was open once, and the retraction is the useful part.
+**Local caveat, for whoever runs this next:** `wrangler dev` writes miniflare state **inside**
+`.output/server/.wrangler/state/` unless told otherwise, and on Windows those SQLite files stay locked
+after the process dies — the next `npm run build` then fails with
+`EBUSY: resource busy or locked, rmdir '.output'`, and no process in `tasklist`/`wmic` owns the handle.
+The workflow uses `--persist-to` outside `.output` for exactly this reason. Locally, use the same flag
+or expect to reboot before the next build.
 
 ### ~§1 Conflicting project counts — closed, never was a code defect
 

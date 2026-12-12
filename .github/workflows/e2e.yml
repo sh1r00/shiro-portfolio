@@ -1,0 +1,110 @@
+# E2E against the REAL runtime, not a stand-in.
+#
+# Why this file exists: `npm run test:e2e` only ever ran when someone started a server by hand, so it
+# never gated anything. Two obvious hosts were tried and both were wrong, measured 2026-12-12:
+#
+#   - `node .output/server/index.mjs` (NITRO_PRESET=node-server) answers `/` with 200 but 404s every
+#     prerendered path (`/work/shop-tulu`, `/admin/login`): the node preset does not serve publicAssets
+#     the way the Cloudflare `assets` binding does. The suite failed on pages that are live and correct.
+#   - `npm run dev` is faithful for routing but is not the artefact that ships.
+#
+# `wrangler dev` against the built Worker IS the same runtime as production. Verified by hand before
+# this job existed: `/` `/hire` `/work/shop-tulu` 200, `/api/works` 200 with real Turso rows, `/admin`
+# 302 to `/admin/login`, `/admin/login` 200 with the form. Suite: 2 of 3 passed, and the third failed on
+# `getByLabel('Title')` — a real missing label association in OAdminItems.vue, since fixed.
+#
+# Scheduled and dispatch-only on purpose: a red run must not block a release until it has gone green
+# here at least once. Flip the `if:` to include tags afterwards.
+name: E2E
+
+on:
+  schedule:
+    - cron: '23 6 * * 1'   # Mondays, ahead of the weekly estate check
+  workflow_dispatch:
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: Playwright against wrangler dev
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Pin npm (matches packageManager)
+        run: |
+          PIN=$(node -p "require('./package.json').packageManager.replace('npm@','')")
+          npm i -g npm@"$PIN" --no-audit --no-fund
+      - run: npm ci
+
+      - name: Build the artefact the site actually runs
+        run: npm run build
+        env:
+          NUXT_PUBLIC_SITE_URL: ${{ vars.NUXT_PUBLIC_SITE_URL }}
+          NUXT_ADMIN_SECRET: ${{ secrets.NUXT_ADMIN_SECRET }}
+          NUXT_ADMIN_USERNAME: ${{ secrets.NUXT_ADMIN_USERNAME }}
+          NUXT_ADMIN_PASSWORD: ${{ secrets.NUXT_ADMIN_PASSWORD }}
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+
+      # The Worker reads its bindings from the context first and process.env second (server/utils/
+      # runtime-env.ts). wrangler dev exposes variables from .dev.vars, in the same shape as the
+      # deployed secret. Written here, never committed — .output is gitignored.
+      # The Worker reads its bindings from the request context first and process.env second
+      # (server/utils/runtime-env.ts). wrangler dev exposes .dev.vars in the same shape as the deployed
+      # secret. Written here, never committed — .output is gitignored.
+      #
+      # Secrets arrive through the step's env rather than inline in the heredoc: GitHub masks env-borne
+      # secret values in logs, and an inline assignment is exactly the shape a credential rewriter
+      # mangles.
+      - name: Bindings for the local Worker
+        env:
+          SITE_URL: ${{ vars.NUXT_PUBLIC_SITE_URL }}
+          ADMIN_SECRET: ${{ secrets.NUXT_ADMIN_SECRET }}
+          ADMIN_USER: ${{ secrets.NUXT_ADMIN_USERNAME }}
+          ADMIN_PASS: ${{ secrets.NUXT_ADMIN_PASSWORD }}
+          TURSO_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+        run: |
+          {
+            echo "NUXT_PUBLIC_SITE_URL=$SITE_URL"
+            echo "NUXT_ADMIN_SECRET=$ADMIN_SECRET"
+            echo "NUXT_ADMIN_USERNAME=$ADMIN_USER"
+            echo "NUXT_ADMIN_PASSWORD=$ADMIN_PASS"
+            echo "TURSO_DATABASE_URL=$TURSO_URL"
+            echo "TURSO_AUTH_TOKEN=$TURSO_TOKEN"
+          } > .output/server/.dev.vars
+          echo "wrote $(wc -l < .output/server/.dev.vars) bindings"
+
+      - name: Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      # One step on purpose: a background process started in one step is killed when that step ends.
+      # --persist-to keeps miniflare's state OUT of .output — writing it inside is what made a local
+      # build fail with EBUSY on Windows (metadata.sqlite held open), and there is no reason for it.
+      - name: Run the suite against workerd
+        run: |
+          set -euo pipefail
+          npx wrangler dev --config .output/server/wrangler.json --port 8787 \
+            --persist-to "$RUNNER_TEMP/wrangler-state" > wrangler.log 2>&1 &
+          for i in $(seq 1 45); do
+            if curl -sf -o /dev/null http://127.0.0.1:8787/; then echo "worker ready after ~$((i*2))s"; break; fi
+            sleep 2
+          done
+          curl -sf -o /dev/null http://127.0.0.1:8787/ || { echo "::error::worker never answered"; tail -40 wrangler.log; exit 1; }
+          npx playwright test
+        env:
+          # Set, so playwright.config's webServer sees a live URL and does not start `npm run dev`.
+          E2E_BASE_URL: http://127.0.0.1:8787
+          TEST_ADMIN_USERNAME: ${{ secrets.NUXT_ADMIN_USERNAME }}
+          TEST_ADMIN_PASSWORD: ${{ secrets.NUXT_ADMIN_PASSWORD }}
+
+      - name: Worker log (on failure)
+        if: failure()
+        run: tail -60 wrangler.log || true
