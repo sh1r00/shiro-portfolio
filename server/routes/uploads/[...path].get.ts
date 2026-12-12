@@ -1,5 +1,4 @@
-import { readFile } from 'node:fs/promises'
-import { stat } from 'node:fs/promises'
+import { readFile, stat } from 'node:fs/promises'
 import { resolve, sep } from 'node:path'
 
 const MIME: Record<string, string> = {

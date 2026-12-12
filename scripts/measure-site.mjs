@@ -15,6 +15,7 @@
  * was skipped. Use `channel: 'chrome'` (system Chrome) — a missing bundled Chromium is not a reason to
  * download 150 MB mid-task.
  */
+import { launch } from './lib/browser.mjs'
 import { execFileSync } from 'node:child_process'
 
 const url = process.argv[2]

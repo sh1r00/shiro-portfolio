@@ -59,7 +59,7 @@ async function share() {
     </header>
 
     <!-- Every outcome except the native sheet renders here — a click can never produce nothing. -->
-    <div v-if="shareOpen" class="pack-share-slot" @keydown.esc="shareOpen = false">
+    <div v-if="shareOpen" class="pack-share-slot">
       <MSharePanel :url="shareUrl" :title="item.title" :copied="shareCopied" @close="shareOpen = false" />
     </div>
 

@@ -57,7 +57,8 @@
     "audit:toast": "node scripts/audit-toast-host.mjs",
     "check:images": "node scripts/check-images.mjs",
     "usage:cf": "node scripts/cf-usage.mjs",
-    "usage:cf:quiet": "node scripts/cf-usage.mjs --quiet"
+    "usage:cf:quiet": "node scripts/cf-usage.mjs --quiet",
+    "lint": "eslint ."
   },
   "browserslist": [
     "defaults",
@@ -80,13 +81,17 @@
     "vue": "^3.5.39"
   },
   "devDependencies": {
+    "@nuxt/eslint-config": "^1.15.2",
     "@playwright/test": "^1.61.1",
     "@vue/test-utils": "^2.4.11",
+    "eslint": "^9.28.0",
+    "eslint-config-prettier": "^10.1.5",
+    "eslint-plugin-vuejs-accessibility": "^2.4.1",
     "happy-dom": "^21.0.4",
+    "playwright": "^1.61.1",
     "typescript": "^6.0.3",
     "vitest": "^4.1.10",
-    "wrangler": "^4.156.1",
-    "playwright": "^1.61.1"
+    "wrangler": "^4.156.1"
   },
   "overrides": {
     "esbuild": "0.28.2",

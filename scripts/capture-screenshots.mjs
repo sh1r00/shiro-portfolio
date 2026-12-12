@@ -19,8 +19,8 @@
 //
 // File names are contractual: public/img/<slug>.png is referenced by the portfolio snapshot and by the hero
 // and carousel components, so the two legacy names are kept via SLUG_ALIAS rather than renamed.
-import { mkdirSync, statSync, existsSync } from 'node:fs'
-import { readFileSync } from 'node:fs'
+import { launch } from './lib/browser.mjs'
+import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs'
 import { chromium } from '@playwright/test'
 
 const OUT = process.env.SHOT_OUT || 'public/img'

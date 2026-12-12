@@ -107,6 +107,9 @@ onBeforeUnmount(() => {
         </h2>
       </div>
 
+      <!-- A carousel region with arrow-key handlers: the handler is the accessible behaviour, not a
+           defect. The rule does not treat role="region" as interactive. -->
+      <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -->
       <div
         class="relative"
         role="region"

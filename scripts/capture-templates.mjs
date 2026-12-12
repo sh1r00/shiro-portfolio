@@ -1,5 +1,6 @@
 // Capture fresh screenshots of every template into public/img/.
 // Run: node scripts/capture-templates.mjs
+import { launch } from './lib/browser.mjs'
 import { chromium } from '@playwright/test'
 
 const templates = [

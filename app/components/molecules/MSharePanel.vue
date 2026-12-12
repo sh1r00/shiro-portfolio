@@ -93,6 +93,9 @@ function onKey(event: KeyboardEvent) {
 </script>
 
 <template>
+  <!-- role="dialog" with a keyboard handler IS interactive; the rule only knows a fixed list of
+       interactive roles. The panel handles Escape itself (onKey), which is why the handler is here. -->
+  <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -->
   <div class="share-panel" role="dialog" :aria-label="label || t('works.share')" @keydown="onKey">
     <p class="share-panel-title">
       {{ t('works.share') }}<template v-if="title"> · {{ title }}</template>

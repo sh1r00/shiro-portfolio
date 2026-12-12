@@ -66,6 +66,11 @@ jobs:
         run: npm run typecheck
       - name: Unit tests
         run: npm run test:unit
+      # Added 2026-12-12, after five fields in OAdminItems.vue shipped with an empty accessible name and
+      # nothing on this path could see it: tsc does not check templates, a build does not either, and the
+      # only thing that caught it was an e2e run using getByLabel. Accessibility rules are errors here.
+      - name: Lint
+        run: npm run lint
 
       # Checked from the outside, before anything is built, because three separate sites have shipped a
       # broken crawl surface and none of them errored: a 404 sitemap, a sitemap full of localhost URLs, and
