@@ -1,17 +1,27 @@
 <script setup lang="ts">
 import { caseStudies } from '~/data/caseStudies'
 
+const { t } = useI18n()
+
 useSeoMeta({
   title: 'Case Studies — Sh1r00',
   description: 'In-depth case studies of every project — base start, weaknesses, fixes, and lessons learned.',
 })
+
+// Without this the page ships with no canonical and no hreflang: the call in app.vue attaches to the
+// app shell, and the prerendered page is what a crawler reads. Measured on production 2026-12-12.
+const head = useLocaleHead({ seo: true })
+useHead(() => ({
+  link: [...(head.value.link || [])],
+  htmlAttrs: { ...(head.value.htmlAttrs || {}) },
+}))
 </script>
 
 <template>
   <div class="blog">
     <header class="blog-hero">
       <NuxtLink to="/" class="blog-back">← Back to home</NuxtLink>
-      <p class="blog-kicker">WORK</p>
+      <p class="blog-kicker">{{ t('caseStudies.kicker') }}</p>
       <h1 class="blog-title">Case studies</h1>
       <p class="blog-subtitle">
         Every project measured against its live deployment: what it is, what I found, what I
@@ -24,7 +34,7 @@ useSeoMeta({
         <h2>{{ c.title }}</h2>
         <p>{{ c.summary }}</p>
         <span class="blog-card-stack">{{ c.stack }}</span>
-        <span class="blog-card-link">Read the case study ↗</span>
+        <span class="blog-card-link">{{ t('caseStudies.readLink') }}</span>
       </NuxtLink>
     </div>
   </div>

@@ -8,6 +8,12 @@ import { hireProof } from '~/data/hireProof'
 
 const { t } = useI18n()
 const siteUrl = useRuntimeConfig().public.siteUrl
+// Canonical + hreflang have to be declared by the page that ships, not only by app.vue: a global
+// call attaches them to the shell, and the prerendered page goes out without them. Measured
+// 2026-12-12 on production: /hire, /case-studies and /method carried no canonical and no hreflang
+// at all, which is the one tag that stops duplicate-content consolidation across the workers.dev
+// alias and the custom domain.
+const head = useLocaleHead({ seo: true })
 
 useSeoMeta({
   title: () => t('hire.metaTitle'),
@@ -18,7 +24,7 @@ useSeoMeta({
 })
 
 // Structured data a recruiter's tooling can read without parsing prose.
-useHead({
+useHead(() => ({
   script: [
     {
       type: 'application/ld+json',
@@ -44,7 +50,9 @@ useHead({
       }),
     },
   ],
-})
+  link: [...(head.value.link || [])],
+  htmlAttrs: { ...(head.value.htmlAttrs || {}) },
+}))
 
 </script>
 

@@ -253,6 +253,9 @@
   },
   "caseStudies": {
     "methodNote": "Every figure above was taken from the live site, not the build.",
-    "methodLink": "How these numbers are taken"
+    "methodLink": "How these numbers are taken",
+    "kicker": "WORK",
+    "singleKicker": "CASE STUDY",
+    "readLink": "Read the case study ↗"
   }
 }

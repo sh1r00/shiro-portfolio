@@ -31,6 +31,11 @@ const projectSchema = computed(() => ({
   about: cs.value?.stack,
 }))
 
+// Canonical comes from useLocaleHead so the three locales cross-reference each other. The
+// hand-written canonical this replaces was the only SEO link on the page and carried no hreflang —
+// measured on production 2026-12-12.
+const head = useLocaleHead({ seo: true })
+
 useHead(() => ({
   title: cs.value ? `${cs.value.title} — Case Study` : 'Case Study',
   meta: [
@@ -43,7 +48,11 @@ useHead(() => ({
     { name: 'twitter:card', content: 'summary_large_image' },
     { tagPriority: 'low', name: 'robots', content: 'index, follow' },
   ],
-  link: [{ rel: 'canonical', href: pageUrl.value }],
+  link: head.value.link?.length ? [...head.value.link] : [{ rel: 'canonical', href: pageUrl.value }],
+  // The only prerendered route without it: measured 2026-12-12, every /work/<slug> page shipped
+  // with no lang attribute on <html> in any locale, which makes a screen reader guess the language
+  // and tells a crawler nothing about the Amharic and Spanish copies.
+  htmlAttrs: { ...(head.value.htmlAttrs || {}) },
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(projectSchema.value) }],
 }))
 
@@ -102,7 +111,7 @@ function goBack() {
       <button v-if="cameFromHere" type="button" class="cs-back" @click="goBack">
         ← Back to {{ referrerLabel }}
       </button>
-      <p class="cs-kicker">CASE STUDY</p>
+      <p class="cs-kicker">{{ t('caseStudies.singleKicker') }}</p>
       <h1 class="cs-title">{{ cs.title }}</h1>
       <p class="cs-subtitle">{{ cs.summary }}</p>
       <div class="cs-meta">

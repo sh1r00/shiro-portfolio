@@ -23,9 +23,14 @@ useSeoMeta({
   articlePublishedTime: () => post.value?.date,
 })
 
-useHead({
-  link: [{ rel: 'canonical', href: () => `${siteUrl}/blog/${post.value?.slug ?? ''}` }],
-})
+// Same rule as /blog: the locale head supplies canonical AND hreflang. The hand-written canonical
+// emitted only one link, so the translated copies were never declared as alternates.
+const head = useLocaleHead({ seo: true })
+
+useHead(() => ({
+  link: [...(head.value.link || [])],
+  htmlAttrs: { ...(head.value.htmlAttrs || {}) },
+}))
 
 useHead(() => ({
   script: [{

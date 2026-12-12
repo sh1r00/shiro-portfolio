@@ -17,6 +17,14 @@ useSeoMeta({
   ogDescription: 'Two passes, five server samples, two browser runs, and an honest list of the method’s own weaknesses.',
   ogImage: `${siteUrl}/img/og-banner.png`,
 })
+
+// This page ships without canonical or hreflang unless it declares them itself — the call in app.vue
+// attaches to the shell, and the prerendered page went out bare. Measured on production 2026-12-12.
+const head = useLocaleHead({ seo: true })
+useHead(() => ({
+  link: [...(head.value.link || [])],
+  htmlAttrs: { ...(head.value.htmlAttrs || {}) },
+}))
 </script>
 
 <template>

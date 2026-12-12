@@ -74,15 +74,58 @@ async function run(label, contextOptions) {
     stillWorks = `LINK STILL DEAD (${e.message.split('\n')[0].slice(0, 40)})`
   }
 
-  console.log(
-    `${label.padEnd(14)} coarse=${String(env.coarse).padEnd(5)} hover:none=${String(env.noHover).padEnd(5)} ` +
-      `share=${String(env.hasShare).padEnd(5)} → panel=${panel} ${panel > 0 ? 'RESPONDED' : 'NOTHING'} · ` +
-      `panel ${closed} · ${stillWorks}`,
-  )
   await ctx.close()
+
+  // Judged, not just printed: the caller retries on a failure, so `ok` has to be a decision rather
+  // than something a reader infers from three separate columns.
+  const ok = panel > 0 && closed === 'closed' && stillWorks === 'link opened'
+  return { label, env, panel, closed, stillWorks, ok }
 }
 
-await run('touch laptop', { viewport: { width: 1536, height: 900 }, hasTouch: true, isMobile: false })
-await run('phone', { ...devices['iPhone 13'] })
+// Two attempts, 10 s apart, then fail (decided 2026-12-11, ledger #12). One slow third-party response
+// used to be reported as a dead control, which is the expensive kind of false positive: it invites a
+// fix to code that works. The attempt count is printed so a retried success stays visible — a silent
+// retry hides an instability that will bite again.
+const ATTEMPTS = 2
+const RETRY_DELAY_MS = 10_000
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+let failed = 0
+for (const [label, options] of [
+  ['touch laptop', { viewport: { width: 1536, height: 900 }, hasTouch: true, isMobile: false }],
+  ['phone', { ...devices['iPhone 13'] }],
+]) {
+  let result
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+    result = await run(label, options).catch((error) => ({
+      label,
+      ok: false,
+      error: String(error?.message || error).split('\n')[0].slice(0, 80),
+    }))
+    if (result.ok) break
+    if (attempt < ATTEMPTS) {
+      const why = result.error || `panel=${result.panel} ${result.closed} · ${result.stillWorks}`
+      console.log(`${label.padEnd(14)} attempt ${attempt} failed (${why}) — retrying in ${RETRY_DELAY_MS / 1000}s`)
+      await sleep(RETRY_DELAY_MS)
+    }
+  }
+
+  const tried = result.ok ? '' : ` · FAILED after ${ATTEMPTS} attempts`
+  if (result.error) {
+    console.log(`${label.padEnd(14)} ERROR ${result.error}${tried}`)
+  } else {
+    console.log(
+      `${label.padEnd(14)} coarse=${String(result.env.coarse).padEnd(5)} hover:none=${String(result.env.noHover).padEnd(5)} ` +
+        `share=${String(result.env.hasShare).padEnd(5)} → panel=${result.panel} ${result.panel > 0 ? 'RESPONDED' : 'NOTHING'} · ` +
+        `panel ${result.closed} · ${result.stillWorks}${tried}`,
+    )
+  }
+  if (!result.ok) failed++
+}
 
 await browser.close()
+
+if (failed) {
+  console.error(`\naudit-share: ${failed} device class(es) failed after ${ATTEMPTS} attempts`)
+  process.exitCode = 1
+}

@@ -11,9 +11,15 @@ useSeoMeta({
   ogUrl: `${siteUrl}/blog`,
 })
 
-useHead({
-  link: [{ rel: 'canonical', href: `${siteUrl}/blog` }],
-})
+// Canonical and hreflang come from the locale head rather than a hand-written href. The hand-written
+// one was canonical-only: measured on production 2026-12-12, /blog carried a canonical and no
+// hreflang at all, so the three locales were never declared as alternates of each other.
+const head = useLocaleHead({ seo: true })
+
+useHead(() => ({
+  link: [...(head.value.link || [])],
+  htmlAttrs: { ...(head.value.htmlAttrs || {}) },
+}))
 
 // Newest first. Dates are literal strings so the order cannot drift with the build clock.
 const posts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date))

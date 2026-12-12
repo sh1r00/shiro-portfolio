@@ -47,17 +47,17 @@ Three defects had to be fixed first, all of them latent because `/` had never be
 appears on the next release instead of instantly. That is the price of serving a pageview as a static
 asset instead of a Worker invocation — see `docs/cloudflare-compute-budget-2026-12-12.md`, Phase 2.
 
-### 2. Two pages still hardcode English chrome
+### 2. ~~Two pages still hardcode English chrome~~ — CLOSED 2026-12-12
 
-Measured 2026-12-12: the `/blog` chrome is clean, but two other pages were missed by the i18n pass —
+There were **three**, not two. The audit missed `app/pages/case-studies/index.vue:22` → `<p class="blog-kicker">WORK</p>`,
+which sat one line above the `Read the case study ↗` it did catch. All three are now keys in
+`i18n/locales/{en,es,am}.json` under `caseStudies` (`kicker`, `singleKicker`, `readLink`), added in one
+change per the lockstep rule.
 
-- `app/pages/work/[slug].vue:105` → `<p class="cs-kicker">CASE STUDY</p>`
-- `app/pages/case-studies/index.vue:27` → `Read the case study ↗`
+Verified in the **built output**, per locale: `work/shop-tulu` → `CASE STUDY` / `CASO DE ESTUDIO` / `የጉዳይ ጥናት`,
+and `case-studies` → `WORK` / `TRABAJOS` / `ሥራዎች` with `Read the case study` / `Leer el caso` / `የጉዳዩን ጥናት`.
+Zero pages under `es/work/` or `am/work/` still contain the English kicker.
 
-Neither string has a locale key. The `i18n-lockstep` unit test only compares en/es/am against each other,
-so it structurally cannot catch hardcoded English in a component.
-
-**Action:** add the keys to all three locale files in one change (the lockstep rule).
 
 ### 3. Case-study bodies cannot contain images
 
@@ -134,7 +134,18 @@ portfolio row. Harmless today, but it means the SEED is not a description of pro
 **Needs your call:** drop the self-entry from the SEED (recommended — a portfolio is not a portfolio
 piece, and it keeps the seed honest), or keep it and show the site as a card.
 
-### 12. Three pages ship no `canonical`, and only one ships `hreflang`
+### 12. ~~Three pages ship no `canonical`, and only one ships `hreflang`~~ — CLOSED 2026-12-12
+
+Fixed by declaring `useLocaleHead({ seo: true })` **in each page**, not only in `app.vue`: a global call
+attaches the tags to the app shell, and the prerendered page — which is what ships — went out without
+them. Hand-written canonical links in `blog/index`, `blog/[slug]` and `work/[slug]` were replaced by the
+locale head so canonical and hreflang come from one source.
+
+Verified against the **built HTML**, not the source: **78/78 pages carry exactly one canonical**, and a
+24-page sample across all three locales carries all four `hreflang` alternates (`en`, `es`, `am`,
+`x-default`) with a correct `lang`. The same check found a defect the audit had missed — every
+`/work/<slug>` page had **no `lang` attribute at all** in any locale — now fixed via `htmlAttrs`.
+
 
 Measured against production 2026-12-12. `useLocaleHead({ seo: true })` is called in `app/app.vue`,
 `app/pages/index.vue` and `app/pages/agent-skills.vue`, but the output does not follow:
@@ -153,15 +164,20 @@ stays open for the same reason.
 **Action:** call `useLocaleHead({ seo: true })` (or an equivalent `useHead` link block) in every page that
 is prerendered or served under a second host, then re-verify the emitted tags rather than the source.
 
-### 13. `scripts/audit-share.mjs` has no retry
+### 13. ~~`scripts/audit-share.mjs` has no retry~~ — CLOSED 2026-12-12
 
-Measured 2026-12-12: no `retry` / `attempt` / sleep logic anywhere in the script, so one slow
-third-party response is reported as a defect. Decided 2026-12-11 (ledger #12): **A — two attempts,
-10 s apart, then fail**. It was absent from this file until today, which is how a decided item stays
-open for a day: checklists drift, decisions do not.
+Implemented as decided (ledger #12, option A): **two attempts, 10 s apart, then fail**, with the attempt
+count printed so a retried success stays visible rather than silent. The script now judges the run
+(`panel > 0 && panel closed && link opened`) instead of only printing three columns, and exits non-zero
+after the second failure.
 
-**Action:** wrap the per-target probe in a two-attempt loop with a 10 s gap, and report the attempt
-count in the output so a retried success is visible rather than silent.
+Exercised against production: both device classes passed on the first attempt, exit 0.
+
+**Open finding, found while running it:** both classes report `hover:none=true`, so the "touch laptop"
+context (the hybrid `pointer: coarse` + `hover: hover` case this audit exists to test) is not actually
+being simulated — Playwright's `hasTouch` does not emulate hover, it needs CDP
+`Emulation.setEmulatedMedia`. The audit currently tests the same device class twice and calls it two.
+
 
 ### 14. Playwright never runs in CI
 

@@ -253,6 +253,9 @@
   },
   "caseStudies": {
     "methodNote": "Cada cifra de arriba se tomó del sitio en vivo, no de la compilación.",
-    "methodLink": "Cómo se toman estos números"
+    "methodLink": "Cómo se toman estos números",
+    "kicker": "TRABAJOS",
+    "singleKicker": "CASO DE ESTUDIO",
+    "readLink": "Leer el caso de estudio ↗"
   }
 }
