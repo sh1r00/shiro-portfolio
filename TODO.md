@@ -295,3 +295,29 @@ Now: every push runs the gates only; `deploy` requires a `v*` tag or a manual ru
 the new `live` job, which asserts every URL in the sitemap answers 200 and that the security headers are
 on the live response — the drift guarantee kept, at zero build cost. Release is `git tag v1.2.3 &&
 git push --tags`. Measured context lives in `docs/cloudflare-compute-budget-2026-12-12.md`.
+
+### 36. 44 unassociated `<label>` elements across four sibling repos
+
+Found 2026-12-12 while fixing the same defect here (item 3's neighbours in `OAdminItems.vue`, five
+fields, caught by the e2e suite's `getByLabel('Title')`). Scanned every `.vue` file in the estate for
+`<label>` without `for=`:
+
+| Repo | Count |
+|---|---|
+| marketing-gen | 19 |
+| dice-arena-prototype | 10 |
+| trades-app | 8 |
+| betting-system | 7 |
+| credit-wizard · meti-site · Shop-Tulu · shiro-portfolio | 0 |
+
+**Nothing was fixed in the siblings, deliberately.** A scripted pass over marketing-gen's two easiest
+files produced `for="u in filteredUsers"` — a `for` pointing at nothing, because the element after the
+label was a control inside a `v-for` and the derivation read the wrong attribute. `git checkout`
+reverted it. A regex cannot tell a wrapped control from a component from a table header, so these
+need eyes per file, and each repo needs its own gate run afterwards.
+
+Why it spread: the defect is invisible to `tsc`, invisible to a build, and invisible to any repo with
+no lint gate — and past a certain size a project's own a11y pass stops being run. The rule and the
+compiler-based check now live in the `vue-best-practices` skill so the next sweep does not re-derive it.
+
+**Action:** per repo — run the label matcher, fix, verify the template compiles, rebuild.
