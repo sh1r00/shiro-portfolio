@@ -6,6 +6,46 @@
 >
 > Last full sweep: **2026-12-12** (repo at `987eed9`, production `shiro-portfolio.rasisg.workers.dev`).
 
+## Session close — 2026-12-12
+
+**State.** `master` at `f6c75ea`, released as **v1.4.0** (tag pushed, Gates + Build-and-deploy green, live
+probed). Every repo touched is clean and level with origin: yield-grid `0032b80`, TradingBot `2d6f3ffb`,
+marketing-gen `2c6c526`, Shop-Tulu `5a508c9`, Yack-Shack `857bbfd`, dice-arena `a303078`, agents mirror
+`294ffd5`.
+
+**What this session proved, with numbers.**
+- Home page **0.192 s** with `CF-Cache-Status: HIT`; 78 routes prerendered; **78/78** pages carry exactly one
+  canonical and 4 hreflang alternates.
+- Portfolio gates: lint **0 errors**, typecheck **0**, unit **29/29**, build **exit 0**.
+- marketing-gen: **186/186** tests, build 0, three gates (JS lint, `tsc` on its own TS 7, template a11y).
+- TradingBot: **296/296**, build 0, lint **0 problems** (was 64 warnings).
+- YieldGrid cache: `/` served `x-edge-cache: hit` from request 2; TTLs raised 15 s → 300 s.
+- Beacon: 7 origins answer **204**, yack-shack **403** (not in the allowlist, deferred — it is not live).
+- Netlify: **0 of 300 credits used**; bandwidth flat at 69,114,278 B across three readings.
+
+**What it did not prove.**
+- e2e (Playwright) **3/3** — the label defect that failed test 3 is fixed and template-verified, but the
+  re-run needs the first scheduled CI run on Linux; the local rebuild was blocked mid-session.
+- YieldGrid's `exceededResources` **rate after the TTL change** — it deploys on push and needs a traffic window.
+- marketing-gen's a11y rules via ESLint — impossible on TS 7; its own scanner covers the label class only.
+
+**Traps that cost time (do not repeat).**
+- **`curl` sends `Accept: */*`.** The middleware needs `text/html`, so a working edge cache looked dead and
+  nearly got "fixed". Probe with a browser Accept header.
+- **`taskkill //F` without `//T` leaves the respawner.** `workerd` restarts from its node parent; read the
+  parent PID in taskkill's own output.
+- **`wmic` returning blank is not absence** — the tool is unavailable on this host. Use PowerShell CIM.
+- **Redirecting a build to a log records `scope: targeted`** and does not clear the stale-verification flag;
+  pipe it instead.
+- **Windows holds a directory while any shell has it as cwd.** My repeated renames split the yield-grid tree
+  (`.git` in one folder, source in another). Verify each attempt's *result* before retrying.
+
+**Next actions, in order.** (1) Watch the first scheduled e2e run and confirm 3/3. (2) Fan the `referrer`
+payload out to the six sender repos (item 6). (3) Re-measure YieldGrid's failure rate after a traffic window.
+
+**Open decisions.** None urgent. Dice Arena sign-in and `/agent-skills` notify-me are both parked with their
+unblocking steps recorded in their own repos; `/hire` quotes and collaborators need owner-held facts.
+
 ## Open
 
 ### 1. ~~The `/es` and `/am` routes are not prerendered~~ — CLOSED 2026-12-12 (`bba3585`, tag `v1.1.0`)
