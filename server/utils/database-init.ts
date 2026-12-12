@@ -12,7 +12,9 @@ const SEED: { title: string; url: string; thumbnail: string; kind: 'live' | 'tem
   { title: 'Mehari Global Solutions', url: 'https://meti-site.onrender.com', thumbnail: '/img/meti-site.png', kind: 'live' },
   { title: 'Skilled Trades Marketplace', url: 'https://skilled-trades-marketplace.vercel.app', thumbnail: '/img/skilled-trades.png', kind: 'live' },
   { title: 'Dice Arena', url: 'https://sh1r00-dice-arena.rasisg.workers.dev', thumbnail: '/img/dice-arena.png', kind: 'live' },
-  { title: 'SH1R00 Portfolio', url: 'https://shiro-portfolio.rasisg.workers.dev', thumbnail: '/img/shiro-portfolio.svg', kind: 'live' },
+  // 'SH1R00 Portfolio' used to sit here, which is why the SEED said 9 live rows while production
+  // held 8: a portfolio is not a piece in its own portfolio, and the row was never in the live
+  // database. Removed 2026-12-12 so the SEED describes production instead of nearly describing it.
   { title: 'Yack-Shack', url: 'https://yack-shack.pages.dev', thumbnail: '/img/yak-banner.svg', kind: 'upcoming' },
   { title: 'Savora Restaurant', url: 'https://restaurant-editable.pages.dev/en/', thumbnail: '/img/restaurant-editable.png', kind: 'template' },
   { title: 'Terra & Flame', url: 'https://restaurant-horizontal.pages.dev/en/', thumbnail: '/img/restaurant-horizontal.png', kind: 'template' },
