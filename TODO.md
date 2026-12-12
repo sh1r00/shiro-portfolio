@@ -337,3 +337,31 @@ build exit 0.
 regex that pairs a label with "the next control" will pair it with a control inside a `v-for` and invent a
 `for` that points at nothing. Scan with `\sfor="`, and check association *inside* the label, not after it.
 
+### 37. marketing-gen cannot have a lint gate yet — typescript-eslint does not support TS 7
+
+Attempted 2026-12-12, alongside giving shiro-portfolio the same gate. `npm i -D eslint@9.28.0
+@nuxt/eslint-config@1.15.2 eslint-config-prettier eslint-plugin-vuejs-accessibility` installs cleanly and
+then the gate refuses to load:
+
+```
+typescript-eslint does not support TS 7.0.
+ESLint: 9.28.0
+Error: typescript-eslint does not support TS 7.0.
+    at Object.<anonymous> (.../@typescript-eslint/parser/dist/index.js:49:11)
+```
+
+marketing-gen is on **typescript 7.0.2**. Upgrading `@nuxt/eslint-config` to the current 1.17.0 does not
+help — the check is in `@typescript-eslint/parser` itself, and upstream support is tracked in
+typescript-eslint#10940. The alternatives were both worse than waiting: pinning the app's TypeScript back
+to 5.x to satisfy a linter, or dropping the TypeScript parser and having the gate fail to parse every
+`<script setup lang="ts">`.
+
+The manifest was reverted, so marketing-gen still has no lint command. Its six label defects are fixed
+(`917a6de`) and its own gates (vitest 186/186, build) pass.
+
+**Revisit when** typescript-eslint ships TS 7 support — then it is a 20-minute copy of
+`shiro-portfolio/eslint.config.mjs`, which is committed and working (`5122f62`).
+
+Meanwhile the a11y rules still reach marketing-gen indirectly: the defect class is documented in the
+`vue-best-practices` skill, and the orphan check (`@vue/compiler-sfc`) runs without the TypeScript
+parser at all.
