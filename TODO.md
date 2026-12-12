@@ -309,28 +309,31 @@ the new `live` job, which asserts every URL in the sitemap answers 200 and that 
 on the live response — the drift guarantee kept, at zero build cost. Release is `git tag v1.2.3 &&
 git push --tags`. Measured context lives in `docs/cloudflare-compute-budget-2026-12-12.md`.
 
-### 36. 44 unassociated `<label>` elements across four sibling repos
+### 36. ~~44 unassociated `<label>` elements across four sibling repos~~ — CLOSED 2026-12-12
 
-Found 2026-12-12 while fixing the same defect here (item 3's neighbours in `OAdminItems.vue`, five
-fields, caught by the e2e suite's `getByLabel('Title')`). Scanned every `.vue` file in the estate for
-`<label>` without `for=`:
+**The count was mine, not the estate's.** A first pass grepped for `<label>` without `for=` and found 44
+across four repos. That number was wrong: **42 of the 44 were associated by nesting** — a label wrapping
+its own `<input>` is complete, valid HTML, and it is what most of this estate uses. The same mistake as
+`vuejs-accessibility/label-has-for`'s default (13 false positives in TradingBot): check the rule before
+"fixing" correct markup.
 
-| Repo | Count |
+Re-scanned with the real question — no `for` **and** no nested control:
+
+| Repo | Genuine orphans |
 |---|---|
-| marketing-gen | 19 |
-| dice-arena-prototype | 10 |
-| trades-app | 8 |
-| betting-system | 7 |
-| credit-wizard · meti-site · Shop-Tulu · shiro-portfolio | 0 |
+| marketing-gen | **6** |
+| betting-system · dice-arena-prototype · trades-app | 0 |
 
-**Nothing was fixed in the siblings, deliberately.** A scripted pass over marketing-gen's two easiest
-files produced `for="u in filteredUsers"` — a `for` pointing at nothing, because the element after the
-label was a control inside a `v-for` and the derivation read the wrong attribute. `git checkout`
-reverted it. A regex cannot tell a wrapped control from a component from a table header, so these
-need eyes per file, and each repo needs its own gate run afterwards.
+All six were in marketing-gen, all six fixed (`917a6de`): five fields with a label beside an unlabelled
+control (announcement title/message/recipients, campaign description/content), plus `settings.vue`,
+where a `<label>` wrapped the dark-mode **switch** — a label cannot associate with a button, so it
+labelled nothing and the switch had no name of its own. That one became a `div` wrapper with
+`aria-labelledby` on the switch.
 
-Why it spread: the defect is invisible to `tsc`, invisible to a build, and invisible to any repo with
-no lint gate — and past a certain size a project's own a11y pass stops being run. The rule and the
-compiler-based check now live in the `vue-best-practices` skill so the next sweep does not re-derive it.
+Verified with `@vue/compiler-sfc` (0 orphans, 0 dangling `for=`, templates compile), vitest 186/186,
+build exit 0.
 
-**Action:** per repo — run the label matcher, fix, verify the template compiles, rebuild.
+**Two checker traps, both hit within the hour:** `\bfor=` also matches the `for=` inside `v-for=`, and a
+regex that pairs a label with "the next control" will pair it with a control inside a `v-for` and invent a
+`for` that points at nothing. Scan with `\sfor="`, and check association *inside* the label, not after it.
+
