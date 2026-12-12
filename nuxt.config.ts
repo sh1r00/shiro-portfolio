@@ -169,7 +169,12 @@ export default defineNuxtConfig({
     // @libsql/client ships a native/WASM libsql binding for `file:` mode — don't bundle it.
     externals: { external: ['@libsql/client', 'libsql'] },
 
-    preset: 'cloudflare_module',
+    // Overridable for one reason: the e2e suite runs the server under Node, and the Workers bundle
+    // cannot execute there (`ERR_UNSUPPORTED_ESM_URL_SCHEME: Received protocol 'cloudflare:'`).
+    // CI builds a second time with NITRO_PRESET=node-server purely to have something to test against;
+    // the deployed artefact is always the cloudflare_module build above.
+    preset: process.env.NITRO_PRESET || 'cloudflare_module',
+
 
     cloudflare: {
       deployConfig: true,

@@ -59,13 +59,26 @@ and `case-studies` → `WORK` / `TRABAJOS` / `ሥራዎች` with `Read the case 
 Zero pages under `es/work/` or `am/work/` still contain the English kicker.
 
 
-### 3. Case-study bodies cannot contain images
+### 3. ~~Case-study bodies cannot contain images~~ — CLOSED 2026-12-12
 
-Measured: `app/utils/renderMarkdown.ts` has no `![alt](path)` branch — it handles headings, paragraphs,
-code, bold, links and lists only. The long-form bodies therefore carry no image markdown, or they would
-emit broken `<img>` references.
+`renderMarkdown.ts` now has both an inline image rule and a block rule: a line that is only an image
+becomes `<figure><img …><figcaption>alt</figcaption></figure>`, so the alt text is a visible caption
+rather than an attribute — these bodies discuss measured screenshots, so the caption is usually the
+point. `srcset` is generated from `app/data/image-variants.json` when a ladder exists.
 
-**Action:** extend the renderer with an `<img>` branch, then add real `public/img/*` paths.
+Three decisions worth keeping:
+
+- **Images only from `/img/`.** This output goes through `v-html`; accepting an arbitrary URL from a
+  markdown body would let a body inject a third-party `<img>` — a tracking pixel with no review step.
+  An absolute target degrades to a link instead.
+- **The image rule must run before the link rule**, which otherwise matches the `[alt](src)` tail and
+  leaves a stray `!` in front of an anchor.
+- **`npm run content` is part of the build for a reason.** Editing the markdown and running
+  `npx nuxi build` renders the *old* body, because pages read `content.generated.json` (compiled by
+  the `prebuild` hook). It cost a false "the renderer doesn't work" conclusion.
+
+Verified in the built page: `/work/shop-tulu` emits the figure with
+`srcset="/img/shop-tulu-480.webp 480w, …800w, …1280w"` and the caption text.
 
 ### 4. Three sibling sites have no analytics beacon
 
@@ -182,12 +195,28 @@ being simulated — Playwright's `hasTouch` does not emulate hover, it needs CDP
 ### 14. Playwright never runs in CI
 
 Measured 2026-12-12: `.github/workflows/deploy.yml` runs typecheck, unit tests, crawl-surface and link
-checks — `npm run test:e2e` appears nowhere. The e2e suite therefore runs only when someone remembers,
+checks — `npm run test:e2e` appears nowhere. The suite therefore runs only when someone remembers,
 which is the same class of failure the deploy workflow was written to fix (see ~§9).
 
-**Action:** ~30 min — install browsers, start the `.output` preview, run the suite. The repo already
-keeps its browsers in a repo-local store (`.playwright-browsers`, commit `987eed9`) precisely so a
-runner does not depend on a shared cache.
+**Attempted and withdrawn, with the reason measured.** A CI job was wired and then removed the same
+hour: the obvious host — `NITRO_PRESET=node-server` build served by `node .output/server/index.mjs` —
+**404s every prerendered path** (`/work/shop-tulu`, and `/admin/login`), while `/` answers 200. The node
+preset does not serve `publicAssets` the way the Cloudflare `assets` binding does, so a suite run
+against it fails on pages that are live and correct in production. Shipping that would have produced a
+permanently red gate, which is worse than no gate.
+
+The two viable targets, in order of fidelity:
+
+1. **`npx wrangler --config .output/server/wrangler.json dev`** — the real workerd runtime. Needs the
+   env passed as wrangler vars (TURSO_*, NUXT_ADMIN_*), which is the only fiddly part.
+2. **`npm run dev`** — SSR from source, faithful for routing, slow on cold routes.
+
+Also measured while trying: the three specs in `tests/e2e/smoke.spec.ts` were written against a
+different admin behaviour than the app has. Live `/admin` answers **302** to `/admin/login` and
+`/admin/login` serves the form (`#username` present), so the specs' assumptions are right in
+production — they only fail against the node build, which is what pointed at the host rather than the
+app. **No spec was changed**, because the failure was not in the spec.
+
 
 ## Closed — with the evidence
 

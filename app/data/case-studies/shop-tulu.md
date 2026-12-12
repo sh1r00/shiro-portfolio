@@ -46,6 +46,8 @@ Measured against the live storefront on **2026-12-10**, with a real browser pass
 
 ## The heaviest thing on the page is a picture nobody sized
 
+![The Shop Tulu storefront as measured on 2026-12-10 — 1,629 KB per visit, of which images are 1,339 KB](/img/shop-tulu.png)
+
 The hero image is six thousand pixels wide — a photograph sized for a billboard, delivered to a phone. It is also the only image on the page with no `width` and `height` attributes, while every other image has them.
 
 Those two facts are the same fact. Without dimensions the browser cannot reserve space before the picture arrives, so the page renders, then jumps when the image lands. That jump is the 0.0916 — and it sits 0.0084 from failing outright.
