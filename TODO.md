@@ -189,10 +189,23 @@ after the second failure.
 
 Exercised against production: both device classes passed on the first attempt, exit 0.
 
-**Open finding, found while running it:** both classes report `hover:none=true`, so the "touch laptop"
-context (the hybrid `pointer: coarse` + `hover: hover` case this audit exists to test) is not actually
-being simulated — Playwright's `hasTouch` does not emulate hover, it needs CDP
-`Emulation.setEmulatedMedia`. The audit currently tests the same device class twice and calls it two.
+**Follow-up, found by running it and fixed the same day (ledger #31):** both classes reported
+`hover:none=true`, so the "touch laptop" context — the hybrid `pointer: coarse` + `hover: hover` case this
+audit exists to test — was never simulated. The audit tested one device class twice and called it two.
+
+Three attempts, measured:
+
+| Approach | Result |
+|---|---|
+| `newContext({ hasTouch: true })` | `hover:none=true` — the option adds touch events and does not touch hover |
+| CDP `Emulation.setEmulatedMedia({ features: [{name:'hover',value:'hover'}] })` | overridden by touch emulation; still `hover:none=true` |
+| CDP `Emulation.setTouchEmulationEnabled` + media features | same override — headless Chromium cannot report coarse+hover, because on real hardware that combination comes from the OS reporting a touchscreen *and* a mouse |
+
+What works: present the profile a touch laptop **answers**. The app's branch is decided through
+`matchMedia`, so an init script answering `(pointer: coarse)` true and `(hover: none)` false reaches the
+real code path. The run now reports `touch laptop coarse=true hover:none=false` and `phone coarse=true
+hover:none=true` — and the script **fails** if the two classes ever stop diverging, so the original bug
+cannot come back green.
 
 
 ### 14. ~~Playwright never runs in CI~~ — CLOSED 2026-12-12

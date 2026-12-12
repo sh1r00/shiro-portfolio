@@ -19,9 +19,35 @@ import { launch } from './lib/browser.mjs'
 const URL = process.env.PROBE_URL || 'https://shiro-portfolio.rasisg.workers.dev/'
 const browser = await launch()
 
-async function run(label, contextOptions) {
+async function run(label, contextOptions, media) {
   const ctx = await browser.newContext(contextOptions)
   const page = await ctx.newPage()
+
+  // Reaching the hybrid class (pointer: coarse AND hover: hover) needs a different trick, and two
+  // obvious ones were measured and rejected on 2026-12-12:
+  //
+  //   - `newContext({ hasTouch: true })` does not emulate hover at all; the run reported hover:none.
+  //   - CDP `Emulation.setEmulatedMedia({ features: [{name:'hover',value:'hover'}] })` is overridden by
+  //     the touch emulation, whether that touch comes from the context option or from
+  //     `Emulation.setTouchEmulationEnabled`. Headless Chromium cannot report coarse+hover, because in
+  //     the browser that combination comes from the OS saying "touchscreen AND a mouse exists".
+  //
+  // So the audit presents the profile a touch laptop *answers* rather than a fake device: the app's
+  // branch is decided entirely through matchMedia, so answering those queries honestly is what makes
+  // the second device class real instead of a copy of the first.
+  if (media) {
+    await page.addInitScript((profile) => {
+      const original = window.matchMedia.bind(window)
+      window.matchMedia = (query) => {
+        const mql = original(query)
+        if (profile[query] !== undefined) {
+          Object.defineProperty(mql, 'matches', { get: () => profile[query], configurable: true })
+        }
+        return mql
+      }
+    }, media)
+  }
+
   await page.goto(URL, { waitUntil: 'networkidle' })
 
   const env = await page.evaluate(() => ({
@@ -90,14 +116,23 @@ const ATTEMPTS = 2
 const RETRY_DELAY_MS = 10_000
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
+const CLASSES = [
+  // A touchscreen laptop: coarse pointer, but a real mouse, so hover works. This is the case that
+  // produced "I click Share on desktop and nothing happens". No hasTouch here — it would force the
+  // pointer/hover media back to coarse/none and collapse this class into the phone's.
+  ['touch laptop', { viewport: { width: 1536, height: 900 }, isMobile: false },
+    { '(pointer: coarse)': true, '(hover: none)': false, '(hover: hover)': true }],
+  // A phone: coarse pointer, no hover at all.
+  ['phone', { ...devices['iPhone 13'] },
+    { '(pointer: coarse)': true, '(hover: none)': true, '(hover: hover)': false }],
+]
+
 let failed = 0
-for (const [label, options] of [
-  ['touch laptop', { viewport: { width: 1536, height: 900 }, hasTouch: true, isMobile: false }],
-  ['phone', { ...devices['iPhone 13'] }],
-]) {
+const seen = new Map()
+for (const [label, options, media] of CLASSES) {
   let result
   for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
-    result = await run(label, options).catch((error) => ({
+    result = await run(label, options, media).catch((error) => ({
       label,
       ok: false,
       error: String(error?.message || error).split('\n')[0].slice(0, 80),
@@ -120,10 +155,20 @@ for (const [label, options] of [
         `panel ${result.closed} · ${result.stillWorks}${tried}`,
     )
   }
+  if (result.env) seen.set(label, { coarse: result.env.coarse, noHover: result.env.noHover })
   if (!result.ok) failed++
 }
 
 await browser.close()
+
+// The audit is only meaningful if the classes differ. Without this, a future change that drops the media
+// emulation would silently go back to testing one device class twice — which is exactly how the original
+// bug survived a green run.
+const distinct = new Set([...seen.values()].map((v) => `${v.coarse}|${v.noHover}`))
+if (seen.size > 1 && distinct.size < 2) {
+  console.error(`\naudit-share: the device classes did not diverge (${[...distinct].join(' and ')}) — the media emulation is not taking effect`)
+  failed++
+}
 
 if (failed) {
   console.error(`\naudit-share: ${failed} device class(es) failed after ${ATTEMPTS} attempts`)
