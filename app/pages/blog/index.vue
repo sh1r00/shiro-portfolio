@@ -6,6 +6,10 @@ const siteUrl = useRuntimeConfig().public.siteUrl
 useSeoMeta({
   title: 'Blog — Sh1r00',
   description: 'Notes on web performance, SEO and shipping small sites that actually work — measured, not asserted.',
+  ogImage: `${siteUrl}/img/og/section-blog.png`,
+  // twitter:image otherwise falls back to the global home card, so the X card and the OG
+  // card would show different pages.
+  twitterImage: `${siteUrl}/img/og/section-blog.png`,
   ogTitle: 'Blog — Sh1r00',
   ogDescription: 'Notes on web performance, SEO and shipping small sites that actually work.',
   ogUrl: `${siteUrl}/blog`,

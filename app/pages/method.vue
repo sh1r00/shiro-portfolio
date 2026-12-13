@@ -15,7 +15,8 @@ useSeoMeta({
   description: 'The measurement method behind every case study: two passes, five server samples, two browser runs, worst-of rules, and where the method itself is weak.',
   ogTitle: 'How every number on this site is taken',
   ogDescription: 'Two passes, five server samples, two browser runs, and an honest list of the method’s own weaknesses.',
-  ogImage: `${siteUrl}/img/og-banner.png`,
+  ogImage: `${siteUrl}/img/og/section-method.png`,
+  twitterImage: `${siteUrl}/img/og/section-method.png`,
 })
 
 // This page ships without canonical or hreflang unless it declares them itself — the call in app.vue

@@ -25,6 +25,16 @@ useSeoMeta({
 
 // Same rule as /blog: the locale head supplies canonical AND hreflang. The hand-written canonical
 // emitted only one link, so the translated copies were never declared as alternates.
+// Per-post social card, generated from the post's own title by scripts/gen-og.mjs. Without it every
+// article previewed as the home card, so a link about layout shift looked like the homepage.
+useSeoMeta({
+  // Absolute, because a crawler resolving a social card does not have a document base URL to resolve
+  // against — a root-relative path silently becomes "no image" at the platform.
+  ogImage: () => `${siteUrl}/img/og/${post.value?.slug ?? ''}.png`,
+  twitterCard: 'summary_large_image',
+  twitterImage: () => `${siteUrl}/img/og/${post.value?.slug ?? ''}.png`,
+})
+
 const head = useLocaleHead({ seo: true })
 
 useHead(() => ({

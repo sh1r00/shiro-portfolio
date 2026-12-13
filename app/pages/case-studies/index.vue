@@ -3,9 +3,15 @@ import { caseStudies } from '~/data/caseStudies'
 
 const { t } = useI18n()
 
+const siteUrl = useRuntimeConfig().public.siteUrl
+
 useSeoMeta({
   title: 'Case Studies — Sh1r00',
   description: 'In-depth case studies of every project — base start, weaknesses, fixes, and lessons learned.',
+  ogImage: `${siteUrl}/img/og/section-case-studies.png`,
+  // twitter:image otherwise falls back to the global home card, so the X card and the OG
+  // card would show different pages.
+  twitterImage: `${siteUrl}/img/og/section-case-studies.png`,
 })
 
 // Without this the page ships with no canonical and no hreflang: the call in app.vue attaches to the

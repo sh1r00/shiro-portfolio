@@ -29,7 +29,7 @@
     "check:screenshots": "node scripts/check-screenshots.mjs",
     "content": "node scripts/build-content.mjs",
     "predev": "npm run content",
-    "prebuild": "npm run content && npm run gen:images && npm run gen:icons",
+    "prebuild": "npm run content && npm run gen:images && npm run gen:icons && npm run gen:og",
     "measure": "node scripts/measure-all.mjs",
     "measure:one": "node scripts/measure-site.mjs",
     "measure:diff": "node scripts/measure-diff.mjs",
@@ -59,7 +59,8 @@
     "usage:cf": "node scripts/cf-usage.mjs",
     "usage:cf:quiet": "node scripts/cf-usage.mjs --quiet",
     "lint": "eslint .",
-    "check:icons": "node scripts/check-icons.mjs"
+    "check:icons": "node scripts/check-icons.mjs",
+    "gen:og": "node scripts/gen-og.mjs"
   },
   "browserslist": [
     "defaults",
