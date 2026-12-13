@@ -54,7 +54,7 @@ async function share() {
         :aria-label="$t('works.share_aria', { title: item.title })"
         @click="share"
       >
-        <AIcon name="share" size="sm" />
+        <AIcon name="share" size="sm" :filled="shareCopied" />
       </button>
     </header>
 

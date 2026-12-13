@@ -69,4 +69,20 @@ if (missing.length) {
   console.error('\n  Add from https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/<name>/default/24px.svg')
   process.exit(1)
 }
-console.log('check-icons: OK — every referenced icon exists')
+// --- Filled variants -----------------------------------------------------------------------------
+// Some symbols have no distinct filled drawing (close, menu, download are line-only in Material
+// Symbols), so an icon MAY omit `filled` — AIcon then falls back to the outline, which is correct.
+// What must fail here is a malformed variant: present but empty, which would render a blank icon.
+// `icons` above is Object.keys(...) — names only. This check needs the records, so read them here.
+const iconRecords = JSON.parse(readFileSync(iconsPath, 'utf8'))
+
+const brokenFilled = Object.entries(iconRecords)
+  .filter(([, v]) => v.filled !== undefined && (!Array.isArray(v.filled) || v.filled.length === 0))
+if (brokenFilled.length) {
+  console.error(`check-icons: ${brokenFilled.length} icon(s) declare an empty filled variant:`)
+  for (const [name] of brokenFilled) console.error(`  - ${name}`)
+  process.exit(1)
+}
+const filledCount = Object.values(iconRecords).filter((v) => Array.isArray(v.filled) && v.filled.length).length
+
+console.log(`check-icons: OK — every referenced icon exists · ${filledCount} with a filled variant`)

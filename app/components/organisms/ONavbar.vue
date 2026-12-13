@@ -73,7 +73,7 @@ function closeMobile() {
             :aria-label="darkMode.isDark ? t('theme.light') : t('theme.dark')"
             @click="toggleDark"
           >
-            <AIcon :name="darkMode.isDark ? 'light_mode' : 'dark_mode'" size="sm" />
+            <AIcon :name="darkMode.isDark ? 'light_mode' : 'dark_mode'" size="sm" :filled="darkMode.isDark" />
           </button>
 
           <!-- Mobile hamburger -->

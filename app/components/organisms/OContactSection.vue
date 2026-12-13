@@ -44,7 +44,7 @@ async function handleSubmit() {
       </div>
 
       <div v-if="submitted" role="status" aria-live="polite" aria-atomic="true" class="mb-8 p-6 rounded-3xl bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] text-center">
-        <AIcon name="check_circle" size="lg" />
+        <AIcon name="check_circle" size="lg" filled />
         <p class="font-semibold mt-2">{{ t('contact.success') }}</p>
       </div>
 

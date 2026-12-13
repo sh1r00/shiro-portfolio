@@ -105,7 +105,7 @@ async function share() {
       :aria-label="$t('works.share_aria', { title })"
       @click.stop="share"
     >
-      <AIcon name="share" size="sm" />
+      <AIcon name="share" size="sm" :filled="shareCopied" />
       <span class="project-card-share-label">{{ $t('works.share') }}</span>
     </button>
 
