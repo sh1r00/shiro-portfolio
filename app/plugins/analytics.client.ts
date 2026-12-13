@@ -35,6 +35,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   let lcp = 0
   let cls = 0
+  let blocking = 0   // total blocking time, ms
 
   try {
     new PerformanceObserver((list) => {
@@ -53,6 +54,18 @@ export default defineNuxtPlugin((nuxtApp) => {
         }
       }
     }).observe({ type: 'largest-contentful-paint', buffered: true })
+
+    // Long tasks: 50ms is the blocking threshold by definition, so anything beyond it is what a
+    // visitor waits through.
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (entry.duration > 50) blocking += entry.duration - 50
+        }
+      }).observe({ type: 'longtask', buffered: true })
+    } catch {
+      // Not every browser exposes longtask; a missing metric must not break the page.
+    }
   } catch { /* unsupported */ }
 
   try {
@@ -67,6 +80,11 @@ export default defineNuxtPlugin((nuxtApp) => {
     const route = useRoute()
     const path = route.fullPath.split('?')[0]
     if (lcp > 0) send({ kind: 'vital', metric: 'lcp', value: Math.round(lcp), path })
+    // TBT has no PerformanceObserver of its own: it is the sum, over every long task before the page
+    // settles, of (duration - 50ms). This is the field half of the motion question - the motion gate
+    // was shipped on lab evidence, and whether to give capable phones their effects back should be
+    // answered by what real devices actually block on, not by a 4x-throttled Moto G.
+    if (blocking > 0) send({ kind: 'vital', metric: 'tbt', value: Math.round(blocking), path })
     if (cls > 0) send({ kind: 'vital', metric: 'cls', value: Number(cls.toFixed(4)), path })
   }
 
