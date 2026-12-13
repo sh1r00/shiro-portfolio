@@ -46,6 +46,30 @@ if (!globalBlock) {
   process.exit(0)
 }
 
+// Headers the audit (2026-12-12) found absent on the live response. They have to be declared here because
+// every HTML page is a prerendered asset: a Worker routeRule never sees those requests, so `_headers` is the
+// only place these can be set. Idempotent — the check below only adds what is missing.
+const REQUIRED = {
+  'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+  'cross-origin-opener-policy': 'same-origin',
+  // Brotli and gzip are negotiated per client; without this an intermediary may hand a br body to a client
+  // that asked for gzip. Cloudflare handles it, but nothing in the response said so.
+  'vary': 'Accept-Encoding',
+}
+
+const declared = new Set(
+  globalBlock.headerLines
+    .map((l) => /^\s+([a-zA-Z-]+)\s*:/.exec(l)?.[1]?.toLowerCase())
+    .filter(Boolean),
+)
+let added = 0
+for (const [name, value] of Object.entries(REQUIRED)) {
+  if (!declared.has(name)) {
+    globalBlock.headerLines.push(`  ${name}: ${value}`)
+    added += 1
+  }
+}
+
 const globalHeaders = new Set(
   globalBlock.headerLines
     .map((l) => /^\s+([a-zA-Z-]+)\s*:/.exec(l)?.[1]?.toLowerCase())
@@ -81,6 +105,6 @@ writeFileSync(FILE, out.join('\n'), 'utf8')
 
 const longest = Math.max(...out.map((l) => l.length))
 console.log(
-  `fix-headers: ${removed} duplicated line(s) removed across ${touched} route block(s) · ` +
+  `fix-headers: ${removed} duplicated line(s) removed, ${added} added, across ${touched} route block(s) · ` +
     `global block declares ${globalHeaders.size} header(s) · longest line ${longest}/2000`,
 )

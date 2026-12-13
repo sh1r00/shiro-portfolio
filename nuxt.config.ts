@@ -112,8 +112,10 @@ export default defineNuxtConfig({
     // already implied by `default-src 'none'`, so it was the cheapest thing to drop.
     // Written out explicitly rather than inherited: `_headers` has a hard 2000-character line limit
     // and the hash list grows with every prerendered page. Two things pay for that headroom:
-    //   - font-src/style-src keep `https:` because the site really does load Google Fonts (removing it
-    //     blocked Inter and Material Symbols in production — verified, then reverted).
+    //   - font-src is `'self' data:` only. It used to keep `https:` because the site loaded Google Fonts;
+    //     that stopped being true when Inter was self-hosted and the Material Symbols icon font was
+    //     replaced with inline SVG (v1.4.1). Leaving `https:` would let any origin serve fonts into a
+    //     page with no reason to — verified 2026-12-12: zero third-party requests on the live page.
     //   - frame-ancestors was previously dropped on the belief that nuxt-security already sent
     //     `X-Frame-Options: DENY`. It sends `SAMEORIGIN`, and the live CSP carried `frame-ancestors 'self'`
     //     — i.e. the site could be framed by itself while the comment claimed it could not be framed at
@@ -126,7 +128,7 @@ export default defineNuxtConfig({
       contentSecurityPolicy: {
         'base-uri': ["'none'"],
         'frame-ancestors': ["'none'"],
-        'font-src': ["'self'", 'https:', 'data:'],
+        'font-src': ["'self'", 'data:'],
         'form-action': ["'self'"],
         'img-src': ["'self'", 'data:'],
         'object-src': ["'none'"],
@@ -207,12 +209,36 @@ export default defineNuxtConfig({
         { property: 'og:image:height', content: '630' },
         { property: 'og:image:alt', content: 'shiro — full-stack web development portfolio' },
         { name: 'twitter:card', content: 'summary_large_image' },
-        // Install prompt without a service worker: the manifest declares the icons and colours, and iOS reads the
-        // apple-mobile-web-app-* hints below. There is deliberately no worker to register — see public/sw.js.
-        { name: 'theme-color', content: '#6C5CE7' },
-        { name: 'apple-mobile-web-app-capable', content: 'yes' },
-        { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
-        { name: 'apple-mobile-web-app-title', content: 'shiro' },
+        // X falls back to og:title / og:description, which @nuxtjs/seo generates per page, so duplicating
+        // them here would only create a second source of truth. The image is worth stating explicitly, and
+        // its alt with it: without twitter:image the card leans on og:image, and a missing alt is a
+        // silent accessibility loss on every share.
+        { name: 'twitter:image', content: `${SITE_URL}/img/og-home.png` },
+        { name: 'twitter:image:alt', content: 'shiro — full-stack web development portfolio' },],
+      // Site-level structured data. The per-page schemas (Article, Project, ItemList) name the subject of
+      // each page; nothing described the site or the person behind it, which is what a knowledge panel and
+      // most rich-result consumers need first. Emitted once, here, so every route carries it.
+      script: [
+        {
+          type: 'application/ld+json',
+          innerHTML: JSON.stringify([
+            {
+              '@context': 'https://schema.org',
+              '@type': 'Person',
+              name: 'shiro',
+              url: SITE_URL,
+              jobTitle: 'Full-stack web developer',
+              knowsAbout: ['Nuxt', 'Vue', 'TypeScript', 'Node.js', 'Cloudflare Workers', 'PostgreSQL', 'Core Web Vitals'],
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'WebSite',
+              name: 'shiro',
+              url: SITE_URL,
+              inLanguage: ['en', 'es', 'am'],
+            },
+          ]),
+        },
       ],
       link: [
         // One mark across every site: SVG first (sharp at any size), PNG fallbacks for older
