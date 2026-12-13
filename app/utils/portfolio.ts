@@ -20,13 +20,13 @@ export function projectRowFor(title: string): PortfolioRow | undefined {
 /**
  * The canonical URL for a project.
  *
- * A project that has a case study gets /work/<slug> — a real page with content. One that does not
+ * A project that has a case study gets /case-studies/<slug> — a real page with content. One that does not
  * (YieldGrid today) keeps the numeric URL, which server/middleware/work-routes.ts answers with the
  * UA split: tags for crawlers, a 302 to the card for humans.
  */
 export function projectPath(work: { id: number | string, title: string }): string {
   const match = caseStudies.find((c) => norm(c.title) === norm(work.title))
-  return match ? `/work/${match.slug}` : `/work/${work.id}`
+  return match ? `/case-studies/${match.slug}` : `/work/${work.id}`
 }
 
 /** Absolute og:image for a project, falling back to the site card when it has no screenshot. */

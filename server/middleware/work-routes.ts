@@ -27,7 +27,7 @@ export default defineEventHandler(async (event) => {
   if (blog) {
     const slug = blog[1] ?? ''
     // Only redirect something that exists, so a typo still 404s instead of landing on a project.
-    if (caseStudyBySlug(slug)) return sendRedirect(event, `/work/${slug}`, 301)
+    if (caseStudyBySlug(slug)) return sendRedirect(event, `/case-studies/${slug}`, 301)
     return
   }
 
@@ -51,7 +51,7 @@ export default defineEventHandler(async (event) => {
   if (!row) return
 
   const slug = slugForTitle(row.title)
-  if (slug) return sendRedirect(event, `/work/${slug}`, 301)
+  if (slug) return sendRedirect(event, `/case-studies/${slug}`, 301)
 
   const ua = getRequestHeader(event, 'user-agent') || ''
   if (!CRAWLER.test(ua)) return sendRedirect(event, `/#work-${id}`, 302)
