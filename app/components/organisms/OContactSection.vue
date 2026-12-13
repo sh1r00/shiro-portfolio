@@ -2,13 +2,13 @@
 const { t } = useI18n()
 const toast = useToast()
 
-const formData = ref({ name: '', email: '', message: '' })
+const formData = ref({ name: '', email: '', message: '', budget: '', timeline: '' })
 const submitted = ref(false)
 const sending = ref(false)
 const error = ref('')
 
 async function handleSubmit() {
-  const { name, email, message } = formData.value
+  const { name, email, message, budget, timeline } = formData.value
   // This used to return silently: press Send with an empty form and nothing happened at all — no message, no
   // highlight, no request. A visitor has no way to tell that from a broken button. Say what is missing.
   if (!name || !email || !message) {
@@ -19,7 +19,7 @@ async function handleSubmit() {
   sending.value = true
   error.value = ''
   try {
-    await $fetch('/api/contact', { method: 'POST', body: { name, email, message } })
+    await $fetch('/api/contact', { method: 'POST', body: { name, email, message, budget, timeline } })
     submitted.value = true
     // A delivered enquiry is the site's only real conversion. Reported from the success path so it
     // counts outcomes, not attempts.
@@ -62,12 +62,48 @@ async function handleSubmit() {
           <label for="email" class="block text-sm font-medium text-[var(--md-sys-color-on-surface)] mb-2">{{ t('contact.email') }}</label>
           <input id="email" v-model="formData.email" type="email" autocomplete="email" maxlength="254" required class="w-full px-5 py-3 rounded-2xl bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface)] placeholder:text-[var(--md-sys-color-on-surface-variant)] focus:outline-none focus:ring-2 focus:ring-[var(--md-sys-color-primary)] focus:border-transparent transition-all" :placeholder="t('contact.email')" />
         </div>
+        <!-- Two optional qualifiers. The point is to stop writing proposals for projects that were never
+             going to fit: a budget band and a timeline answer the two questions every reply would
+             otherwise have to ask. Values are short codes, labels come from i18n. -->
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="budget" class="block text-sm font-medium text-[var(--md-sys-color-on-surface)] mb-2">{{ t('contact.budgetLabel') }}</label>
+            <select id="budget" v-model="formData.budget" class="w-full px-5 py-3 rounded-2xl bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface)] focus:outline-none focus:ring-2 focus:ring-[var(--md-sys-color-primary)] focus:border-transparent transition-all">
+              <option value="">{{ t('contact.optional') }}</option>
+              <option value="300-1200">{{ t('contact.budget1') }}</option>
+              <option value="1200-3000">{{ t('contact.budget2') }}</option>
+              <option value="3000+">{{ t('contact.budget3') }}</option>
+              <option value="unsure">{{ t('contact.unsure') }}</option>
+            </select>
+          </div>
+          <div>
+            <label for="timeline" class="block text-sm font-medium text-[var(--md-sys-color-on-surface)] mb-2">{{ t('contact.timelineLabel') }}</label>
+            <select id="timeline" v-model="formData.timeline" class="w-full px-5 py-3 rounded-2xl bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface)] focus:outline-none focus:ring-2 focus:ring-[var(--md-sys-color-primary)] focus:border-transparent transition-all">
+              <option value="">{{ t('contact.optional') }}</option>
+              <option value="lt2">{{ t('contact.timeline1') }}</option>
+              <option value="2-4">{{ t('contact.timeline2') }}</option>
+              <option value="4plus">{{ t('contact.timeline3') }}</option>
+              <option value="unsure">{{ t('contact.unsure') }}</option>
+            </select>
+          </div>
+        </div>
         <div>
           <label for="message" class="block text-sm font-medium text-[var(--md-sys-color-on-surface)] mb-2">{{ t('contact.message') }}</label>
           <textarea id="message" v-model="formData.message" rows="5" maxlength="2000" required class="w-full px-5 py-3 rounded-2xl bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface)] placeholder:text-[var(--md-sys-color-on-surface-variant)] focus:outline-none focus:ring-2 focus:ring-[var(--md-sys-color-primary)] focus:border-transparent transition-all resize-none" :placeholder="t('contact.message')" />
         </div>
         <p v-if="error" role="alert" class="text-sm text-[var(--md-sys-color-error)]">{{ error }}</p>
         <AButton type="submit" size="lg" class="w-full" :disabled="sending" :aria-busy="sending">{{ sending ? t('contact.sending') : t('contact.send') }}</AButton>
+        <!-- What happens next, what this costs the visitor, and where the *other* audience goes. A form that
+             asks for a name and email without saying any of this is asking for trust it has not earned. -->
+        <div class="space-y-2 text-center text-sm text-[var(--md-sys-color-on-surface-variant)]">
+          <p>{{ t('contact.responsePromise') }}</p>
+          <p>{{ t('contact.revisions') }}</p>
+          <p>{{ t('contact.privacy') }}</p>
+          <p>
+            {{ t('contact.hiringInstead') }}
+            <NuxtLink to="/employers" class="font-medium text-[var(--md-sys-color-primary)] underline underline-offset-2">{{ t('contact.hiringLink') }}</NuxtLink>
+          </p>
+        </div>
       </form>
     </div>
   </section>
@@ -99,12 +135,26 @@ async function handleSubmit() {
 }
 
 .contact-section input,
-.contact-section textarea {
+.contact-section textarea,
+.contact-section select {
   border-radius: 0.8rem;
 }
 
+.contact-section select {
+  /* Native arrow on Windows renders inside the padding; a custom one keeps the control the same height
+     as the text inputs beside it. */
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 1.4rem) 1.45rem, calc(100% - 0.95rem) 1.45rem;
+  background-size: 0.45rem 0.45rem, 0.45rem 0.45rem;
+  background-repeat: no-repeat;
+  padding-right: 2.75rem;
+}
+
 .contact-section input:focus,
-.contact-section textarea:focus {
+.contact-section textarea:focus,
+.contact-section select:focus {
   border-color: var(--md-sys-color-primary);
 }
 </style>

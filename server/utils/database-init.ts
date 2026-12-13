@@ -73,6 +73,20 @@ async function initializeDatabase(event: H3Event): Promise<void> {
     created_at INTEGER NOT NULL
   )`)
 
+  // Qualification, not decoration: budget and timeline are what decide whether an enquiry is worth a
+  // proposal. Both nullable and both stored as short codes ('300-1200', '2-4'), never as label text, so
+  // changing the wording in any locale does not rewrite history in the table.
+  try {
+    await exec(event, `ALTER TABLE contact_inquiries ADD COLUMN budget TEXT`)
+  } catch {
+    // already present
+  }
+  try {
+    await exec(event, `ALTER TABLE contact_inquiries ADD COLUMN timeline TEXT`)
+  } catch {
+    // already present
+  }
+
   // Analytics: one row per event. `visitor` is either a consented cookie id ("c:<uuid>") or a
   // daily-rotating hash ("h:<sha256>"), so the table never holds an IP and the two populations
   // can be counted separately.
