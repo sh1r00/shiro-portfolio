@@ -100,3 +100,7 @@ Nothing is broken and nothing is unsafe. It is simply slower than it needs to be
 ---
 
 **Related:** Caching is decided per page here; [Shop Tulu](/case-studies/shop-tulu) decided it per build and hit a service-worker size limit, then raised the limit instead of the weight. Same question, two wrong answers.
+
+---
+
+**How this was measured:** [One header cost a second](/blog/one-header-cost-a-second) — the reasoning behind the numbers on this page.

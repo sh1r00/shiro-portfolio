@@ -133,3 +133,7 @@ None of this is broken. It is a shop that works, carrying a suitcase it does not
 ---
 
 **Related:** [Credit Wiz](/case-studies/credit-wiz) had the mirror-image failure — no sitemap at all — and is now fixed as well. [YieldGrid](/case-studies/yieldgrid-research) decided its caching per page in the same haphazard spirit: one header, two opposite intentions.
+
+---
+
+**How this was measured:** [Where the weight actually goes](/blog/where-the-weight-goes) — the reasoning behind the numbers on this page.

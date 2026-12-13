@@ -162,3 +162,7 @@ And the paperwork was not lost — it had been written and never sent. The instr
 ---
 
 **Related:** The same shape of finding, with a different asset: [kPhone Marketing](/case-studies/kphone-marketing) loads a 5,272 KB icon font so the browser can draw about fifteen symbols. Both are one oversized file disguised as an implementation detail.
+
+---
+
+**How this was measured:** [Stale deployments are silent](/blog/stale-deploys-are-silent) — the reasoning behind the numbers on this page.

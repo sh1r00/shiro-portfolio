@@ -81,3 +81,7 @@ Shipping a client-rendered app keeps the HTML small and the interactivity high. 
 The page is light and stable — genuinely well built. Two things are letting it down, and neither is technical.
 
 The first is the name in the browser tab, which says the site is an "SPA" — a jargon word a customer will never recognise as meaning anything. The second is that a page designed to help you find money-making resources contains barely two paragraphs of text, so neither you nor a search engine has much to go on.
+
+---
+
+**How this was measured:** [Server-rendered or client-rendered? Ask one question](/blog/ssr-or-spa) — the reasoning behind the numbers on this page.

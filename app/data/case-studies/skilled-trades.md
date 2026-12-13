@@ -101,3 +101,7 @@ Skip the code if you like: fewer files, and static HTML for the page that does n
 The site answers faster than anything else in this portfolio and is properly locked down, so the plumbing is right.
 
 What it does not have is pictures. For a marketplace where the whole question is "can this person do the job well", there is nothing to look at — no finished work, no faces, no before-and-after. That is the thing to fix first, and it costs a photographer's afternoon rather than a developer's week.
+
+---
+
+**How this was measured:** [Where the weight actually goes](/blog/where-the-weight-goes) — the reasoning behind the numbers on this page.

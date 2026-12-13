@@ -103,3 +103,7 @@ Skip the code if you like: reserve the space, and wake the server before the vis
 Imagine calling a company and being put on hold for half a minute before anyone speaks. That is what the first visitor of each day experiences, because the site's server goes to sleep when nobody is using it.
 
 Then, once the page appears, it keeps shuffling — text and buttons shifting around while you try to read, which feels careless even though nothing is broken. Both are fixable, and the second one is the cheaper of the two.
+
+---
+
+**How this was measured:** [Page speed is two numbers, not one](/blog/page-speed-is-two-numbers) — the reasoning behind the numbers on this page.

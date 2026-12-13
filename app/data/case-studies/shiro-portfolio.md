@@ -40,3 +40,7 @@ That is not an argument against auditing. It is an argument for knowing what an 
 - **The lab score is ~70, not 90+.** The remaining cost is paint on a 121 KB document with ten sections. Closing it means a lighter mobile home page, which is a design decision this project has not taken.
 - **Two changes were neutral and are recorded as neutral.** Deferring hydration of below-fold sections and shortening the consent copy each made no measurable difference; they are kept because they do no harm, not because they worked.
 - **Weight beyond fill is not restored.** The font offered four variable axes; the SVG set offers fill and outline. Weight would double the payload for an effect the design has not asked for.
+
+---
+
+**How this was measured:** [The number that lied to us](/blog/the-number-that-lied-to-us) — the reasoning behind the numbers on this page.

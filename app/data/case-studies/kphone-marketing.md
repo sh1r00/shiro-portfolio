@@ -127,3 +127,7 @@ The other issue is the engine behind it. After sitting idle, the first request t
 ---
 
 **Related:** The cost nobody looked at is the theme here. [Dice Arena](/case-studies/dice-arena) ships 12 MB of 3D models on a page that draws its characters in markup — a larger number with the same cause: nobody weighed the thing that was not the code.
+
+---
+
+**How this was measured:** [We deleted 3.9 MB and the score went up 18 points](/blog/the-3-9-mb-decision) — the reasoning behind the numbers on this page.
