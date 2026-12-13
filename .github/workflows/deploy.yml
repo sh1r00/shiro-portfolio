@@ -1,20 +1,20 @@
 name: deploy
 
-# Why this exists: on 2026-12-08 a site was found live on a build eleven days older than its own
-# repository. A finished content policy, an HTTPS header and a sitemap sat in code and had never been
-# deployed. Nothing errored — the old build passed, the site loaded, the repo looked healthy. The only
-# thing missing was the act of deploying.
-#
-# Push-to-deploy removed that human step — and then over-corrected. Between 2026-12-07 and 12-11 this
-# repository took 106 commits, and every one of them rebuilt and redeployed the Worker on the free
-# Cloudflare tier. The failure mode moved from "never deploys" to "deploys constantly", which is how
-# the build allowance gets spent without anyone noticing.
-#
-# The shape that fixes both, since 2026-12-12:
-#   - every push to master  -> gates only (typecheck, unit, crawl surface, links): no build of the site
-#   - a `v*` tag or a manual run -> build + deploy + verify live
-#   - the daily 06:17 run   -> verification only, so drift is still caught every day at zero build cost
-# A commit is not a release. A release is a tag.
+          # Why this exists: on 2026-12-08 a site was found live on a build eleven days older than its own
+          # repository. A finished content policy, an HTTPS header and a sitemap sat in code and had never been
+          # deployed. Nothing errored — the old build passed, the site loaded, the repo looked healthy. The only
+          # thing missing was the act of deploying.
+          #
+          # Push-to-deploy removed that human step — and then over-corrected. Between 2026-12-07 and 12-11 this
+          # repository took 106 commits, and every one of them rebuilt and redeployed the Worker on the free
+          # Cloudflare tier. The failure mode moved from "never deploys" to "deploys constantly", which is how
+          # the build allowance gets spent without anyone noticing.
+          #
+          # The shape that fixes both, since 2026-12-12:
+          #   - every push to master  -> gates only (typecheck, unit, crawl surface, links): no build of the site
+          #   - a `v*` tag or a manual run -> build + deploy + verify live
+          #   - the daily 06:17 run   -> verification only, so drift is still caught every day at zero build cost
+          # A commit is not a release. A release is a tag.
 
 on:
   # A push to master runs the gates and NOTHING ELSE. It used to deploy, and that policy cost the
@@ -157,11 +157,17 @@ jobs:
         run: |
           set -eu
           base="${{ vars.NUXT_PUBLIC_SITE_URL }}"
-          for path in / /agent-skills /case-studies /blog /work/shop-tulu /sitemap.xml /robots.txt; do
+          for path in / /agent-skills /case-studies /case-studies/shop-tulu /blog /sitemap.xml /robots.txt; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$base$path")
             echo "$path -> $code"
             [ "$code" = "200" ] || { echo "::error::$path returned $code"; exit 1; }
           done
+          # /work/<slug> was the public case-study URL until 2026-12-12. It must keep redirecting:
+          # links and search results still point at it, and a silent 404 there is a lost reader.
+          moved=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$base/work/shop-tulu")
+          echo "/work/shop-tulu -> $moved (expect 301)"
+          [ "$moved" = "301" ] || { echo "::error::/work/shop-tulu returned $moved, expected 301"; exit 1; }
+
           # Security headers must be present on the live response, not just in _headers.
           #
           # CSP moved to a per-page <meta http-equiv="Content-Security-Policy"> on 2026-12-12: the
@@ -192,7 +198,7 @@ jobs:
         run: |
           set -eu
           base="${{ vars.NUXT_PUBLIC_SITE_URL }}"
-          for path in / /agent-skills /case-studies /blog /work/shop-tulu /sitemap.xml /robots.txt; do
+          for path in / /agent-skills /case-studies /case-studies/shop-tulu /blog /sitemap.xml /robots.txt; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$base$path")
             echo "$path -> $code"
             [ "$code" = "200" ] || { echo "::error::$path returned $code"; exit 1; }
