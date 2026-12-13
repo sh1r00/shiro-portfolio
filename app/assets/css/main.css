@@ -222,3 +222,19 @@ html[data-hero-effects="off"] .hero-orbit {
 html[data-hero-effects="off"] .hero-art-frame {
   backdrop-filter: none;
 }
+
+/* --- Off-screen sections: don't lay them out until they are needed ---------------------------------
+   Measured 2026-12-12: after the icon font, the motion gate and hydration deferral, the mobile main
+   thread was still 4.0 s with ~790 ms of it browser paint/layout and only ~150 ms of JavaScript. The
+   remaining cost is the sheer amount of document being laid out at once — ten organisms, 24 inline SVGs,
+   an image collage and eight project cards, all below the fold and none of it visible on arrival.
+
+   `content-visibility: auto` lets the browser skip layout and paint for an element while it is off
+   screen, and `contain-intrinsic-size: auto 40rem` keeps a placeholder height so nothing shifts when it
+   does render (`auto` means the browser remembers the real size after the first paint, so the estimate
+   only matters once).
+   ------------------------------------------------------------------------------------------------- */
+main > section:not(.hero-section) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 40rem;
+}
