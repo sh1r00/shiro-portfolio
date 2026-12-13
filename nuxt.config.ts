@@ -84,7 +84,10 @@ export default defineNuxtConfig({
   '@nuxtjs/i18n',
   'nuxt-security',
   ],
-  css: ['~/assets/css/main.css'],
+  // Self-hosted Inter (variable, wght axis, unicode-range per subset). The browser fetches only the
+  // latin file — 47.2 KB — from our own origin. Replaced Google Fonts on 2026-12-12: same bytes, one
+  // fewer third-party connection, and the last external dependency on the page.
+  css: ['@fontsource-variable/inter/wght.css', '~/assets/css/main.css'],
   // Auto-import app/components/{atoms,molecules,organisms} by filename only
   // (ABadge, OHeroSection, …) — without this the dir becomes a prefix
   // (OrganismsOHeroSection) and every section silently renders empty.
@@ -219,11 +222,9 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16.png' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon-180.png' },
         { rel: 'manifest', href: '/manifest.webmanifest' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap' },
-        // No Material Symbols stylesheet: icons are inline SVG (app/components/atoms/AIcon.vue).
-        // That font was 3,939 KB — 89% of the home page — to draw 13 glyphs (measured 2026-12-12).
+        // No font stylesheets and no Google preconnects: icons are inline SVG (AIcon.vue) and Inter is
+        // self-hosted via @fontsource-variable (see `css` above). Measured 2026-12-12: the icon font
+        // was 3,939 KB — 89% of the home page — and Inter was the last third-party request.
       ],
     },
   },
