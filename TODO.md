@@ -17,9 +17,11 @@ Field truth: **LCP 0.44–0.53 s · TBT 62–121 ms · CLS 0.0001** · 479 KiB �
    to "Fixed on <date>", keep the lesson.
 4. **Nothing links the two corpora both ways.** Blog posts cite case studies; case studies should close with
    "the method behind this measurement →" to the relevant post.
-5. **`sync-installed-agent-skills.ps1` reported every agent in sync while three new reference files were
-   missing from all four mirrors.** Copying `-Recurse` was not the problem; the pool refresh is. Investigate
-   before trusting the next sync.
+5. ~~**`sync-installed-agent-skills.ps1` lied about being in sync.**~~ **FIXED 2026-12-13.** The `hermes`
+   registry row pointed at `~/.agents/skills` — the same path as the `copilot` row — so the pull phase read a
+   target instead of the live source and no new Hermes skill could ever enter the pool. It now reads
+   `LOCALAPPDATA\hermes\skills` with `Hermes=$true`. Pool went 214 -> 215 and the three orphaned reference
+   files synced. **Trust the count it prints now**, but check that the number moved when you add a skill.
 
 ### Then: apply the same full audit to **yield-grid**
 
