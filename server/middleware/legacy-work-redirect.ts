@@ -17,7 +17,13 @@ const MOVED = {
 }
 
 export default defineEventHandler((event) => {
-  const path = event.path || ''
+  const raw = event.path || ''
+
+  // Locale-prefixed URLs were live too (/es/hire, /am/work/<slug>), so the match has to strip the prefix
+  // and put it back. Missing this left /es/hire answering 404 while /hire redirected — a resume QR code
+  // scanned in Spanish is still a lost link.
+  const prefix = /^\/(es|am)(?=\/)/.exec(raw)?.[0] ?? ''
+  const path = raw.slice(prefix.length) || '/'
 
   for (const [from, to] of Object.entries(MOVED)) {
     if (path !== from && !path.startsWith(`${from}/`)) continue
@@ -28,6 +34,6 @@ export default defineEventHandler((event) => {
     const tail = path.slice(from.length).replace(/^\//, '').replace(/\/$/, '')
     if (from === '/work' && tail && /^\d+$/.test(tail)) return
 
-    return sendRedirect(event, `${to}${path.slice(from.length)}` || to, 301)
+    return sendRedirect(event, `${prefix}${to}${path.slice(from.length)}`, 301)
   }
 })
