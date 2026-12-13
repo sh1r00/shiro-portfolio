@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
   const since7 = now - 7 * day
   const since30 = now - 30 * day
 
-  const [pageviews7, pageviews30, uniques, topPaths, referrers, countries, devices, vitals] = await Promise.all([
+  const [pageviews7, pageviews30, uniques, topPaths, referrers, countries, devices, vitals, lcpElements] = await Promise.all([
     get<{ n: number }>(event, "SELECT COUNT(*) AS n FROM analytics_events WHERE kind = 'pageview' AND created_at >= ?", [since7]),
     get<{ n: number }>(event, "SELECT COUNT(*) AS n FROM analytics_events WHERE kind = 'pageview' AND created_at >= ?", [since30]),
     all<{ consented: number, n: number }>(
@@ -45,6 +45,15 @@ export default defineEventHandler(async (event) => {
          FROM analytics_events
         WHERE kind = 'vital' AND created_at >= ? AND value IS NOT NULL
         GROUP BY metric`,
+      [since30],
+    ),
+    // Which element is the LCP, in production? The timing alone sent three fixes after the wrong
+    // culprit. This is the answer from real page-loads: element tag + first class, no personal data.
+    all<{ metric: string, n: number, avg: number }>(
+      event,
+      `SELECT metric, COUNT(*) AS n, AVG(value) AS avg FROM analytics_events
+        WHERE kind = 'lcp_element' AND created_at >= ? AND metric != ''
+        GROUP BY metric ORDER BY n DESC LIMIT 8`,
       [since30],
     ),
   ])
@@ -196,5 +205,6 @@ export default defineEventHandler(async (event) => {
     // Average and maximum, not p75: SQLite has no percentile function and inventing one from MAX
     // would be a lie. The UI labels these as average and worst.
     vitals,
+    lcpElements,
   }
 })

@@ -38,7 +38,20 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   try {
     new PerformanceObserver((list) => {
-      for (const entry of list.getEntries() as any[]) lcp = entry.startTime
+      for (const entry of list.getEntries() as any[]) {
+        lcp = entry.startTime
+        // Which element was the largest paint? The number alone kept sending us after the wrong
+        // culprit: three fixes were aimed at the hero and the consent notice on dev-server evidence,
+        // and production LCP never moved. This records the element's identity — tag plus its first
+        // class, no id, no text, no dimensions — so the answer comes from real page-loads instead of
+        // a throttled simulation. Sanitised to a fixed alphabet and clamped server-side.
+        const el = entry.element as Element | undefined
+        if (el && el.tagName) {
+          const cls = (el.getAttribute('class') || '').split(/\s+/).filter(Boolean)[0] || ''
+          const label = `${el.tagName.toLowerCase()}${cls ? '.' + cls : ''}`.replace(/[^a-z0-9.\-_]/gi, '').slice(0, 48)
+          if (label) send({ kind: 'lcp_element', metric: label, value: Math.round(entry.startTime), path })
+        }
+      }
     }).observe({ type: 'largest-contentful-paint', buffered: true })
   } catch { /* unsupported */ }
 

@@ -8,7 +8,9 @@ import { sanitizePath, referrerHost, uaShape } from '../../utils/analytics-rules
 //   - the referrer is reduced to its HOST, so no query strings leak in
 //   - the IP is never stored; without consent it is hashed with a secret and the UTC day, which
 //     makes it useless tomorrow and useless across sites today
-const OK_KINDS = new Set(['pageview', 'vital'])
+// `lcp_element` must be in this set: an unknown kind falls back to 'pageview' (line below), so a new
+// event type that is not listed here would silently inflate the page count instead of being stored.
+const OK_KINDS = new Set(['pageview', 'vital', 'lcp_element'])
 
 
 export default defineEventHandler(async (event) => {
@@ -32,7 +34,11 @@ export default defineEventHandler(async (event) => {
   const visitor = consented && cookieId ? `c:${cookieId}` : hashed
 
   const shape = uaShape(ua)
-  const metric = kind === 'vital' && typeof body.metric === 'string' ? body.metric.slice(0, 12) : ''
+  // 'vital' carries a short metric name ('lcp'); 'lcp_element' carries an element descriptor
+  // ('img.hero-visual-primary'), which needs more room but is still clamped.
+  const metric = typeof body.metric === 'string'
+    ? body.metric.slice(0, kind === 'lcp_element' ? 64 : 12)
+    : ''
   const value = typeof body.value === 'number' && Number.isFinite(body.value) ? body.value : null
 
   await run(
