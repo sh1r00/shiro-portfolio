@@ -65,8 +65,14 @@ useHead(() => ({
     <OHireProof />
     <OHireFacts />
 
-    <p class="pb-4 text-sm text-[var(--md-sys-color-on-surface-variant)]">
+    <p class="pb-2 text-sm text-[var(--md-sys-color-on-surface-variant)]">
       {{ t('hire.footerNote') }}
+    </p>
+    <!-- The other direction of the audience split. The contact form sends hiring managers here; this sends
+         clients the other way. Without both halves the split only works one way round. -->
+    <p class="pb-4 text-sm text-[var(--md-sys-color-on-surface-variant)]">
+      {{ t('hire.clientInstead') }}
+      <NuxtLink to="/#contact" class="font-medium text-[var(--md-sys-color-primary)] underline underline-offset-2">{{ t('hire.clientLink') }}</NuxtLink>
     </p>
   </div>
 </template>

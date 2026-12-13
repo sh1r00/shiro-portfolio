@@ -260,7 +260,9 @@
     "footerNote": "ከሰነድ ይልቅ ውይይት ይመርጣሉ? ከላይ ያለው ኢሜይል በቀጥታ ያገኘኛል።",
     "metaTitle": "ራስ ሚካኤልን ይቅጠሩ — ሙሉ ስታክ መሐንዲስ",
     "metaDescription": "Nuxt፣ TypeScript፣ Node እና Cloudflare የሚገነባ ሙሉ ስታክ መሐንዲስ፣ ለእያንዳንዱ ጣቢያ የታተመ ኦዲት ያለው።",
-    "proofMeasured": "የተለካው {date}"
+    "proofMeasured": "የተለካው {date}",
+    "clientInstead": "የሚገነባ ነገር ፈልገዋል?",
+    "clientLink": "የመገናኛ ቅጹ እዚህ ነው"
   },
   "method": {
     "crumb": "ዘዴ",
