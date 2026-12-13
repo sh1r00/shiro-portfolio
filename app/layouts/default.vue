@@ -23,11 +23,16 @@ onMounted(() => {
     <OFooter />
 
     <!-- Consent sits outside <main> so it never interrupts the document flow a screen reader reads.
-         ClientOnly is required, not cosmetic: the banner's visibility depends on a cookie the server
-         cannot see during prerender, and rendering it in one place only is what stops Vue reporting a
-         hydration mismatch. -->
+         The #fallback renders on the SERVER, which is the point: the notice is the page's Largest
+         Contentful Paint candidate, and until now it appeared only after hydration (2,888 ms, with the
+         element render delay at 1,466 ms of it). The fallback puts the same words in the first paint;
+         the real, interactive banner takes over on mount. A visitor with a `vg_consent` cookie gets
+         neither, because the banner decides that for itself on the client as before. -->
     <ClientOnly>
       <OConsentBanner />
+      <template #fallback>
+        <MConsentNoticeStatic />
+      </template>
     </ClientOnly>
   </div>
 </template>
