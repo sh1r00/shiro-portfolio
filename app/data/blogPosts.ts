@@ -6,6 +6,15 @@ import content from './content.generated.json'
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'the-3-9-mb-decision',
+    title: 'We deleted 3.9 MB and the score went up 18 points',
+    description: 'One font file was 89% of the page for thirteen icons. Four options, the arithmetic that picks between them, and the silent failure that inline SVG hands you.',
+    date: '2026-12-12',
+    tags: ['performance', 'icons'],
+    readingMinutes: 4,
+    body: content.blog['the-3-9-mb-decision'],
+  },
+  {
     slug: 'the-number-that-lied-to-us',
     title: 'The number that lied to us',
     description: 'Lighthouse said 3.3 seconds. The field said 0.36. Three fixes aimed at the lab number changed nothing — and the reason is worth more than the score.',
