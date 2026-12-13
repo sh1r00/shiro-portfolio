@@ -6,6 +6,15 @@ import content from './content.generated.json'
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'consent-engineering',
+    title: 'The slowest thing on the page was the cookie banner',
+    description: 'A consent notice is a legal obligation that arrives as a performance decision. Why a third-party manager makes it worse, and the three fixes here that changed nothing.',
+    date: '2026-12-12',
+    tags: ['performance', 'privacy'],
+    readingMinutes: 4,
+    body: content.blog['consent-engineering'],
+  },
+  {
     slug: 'the-3-9-mb-decision',
     title: 'We deleted 3.9 MB and the score went up 18 points',
     description: 'One font file was 89% of the page for thirteen icons. Four options, the arithmetic that picks between them, and the silent failure that inline SVG hands you.',
