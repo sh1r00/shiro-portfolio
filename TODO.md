@@ -51,6 +51,42 @@ every existing admin query filters `kind` explicitly, so nothing else moved.
 **Decision taken 2026-12-12:** accept the lab score, keep the field reality, and let this data accumulate
 before spending more on performance. Revisit only if the field LCP climbs above ~2.5 s.
 
+### Field TBT, measured (2026-12-12)
+
+Real browser, unthrottled, 390x844, production, two runs each — the effects switch exists so this is a
+comparison and not an opinion:
+
+| | LCP | TBT | CLS |
+|---|---|---|---|
+| effects **on** | 752 / 464 ms | **221 / 84 ms** | 0.0001 |
+| effects **off** | 432 / 516 ms | **116 / 125 ms** | 0.0001 |
+
+The decorative layers cost roughly **30 ms of blocking on a real device — inside run variance** (84–221
+vs 116–125). The gate was built on lab evidence from a 4x-throttled simulation; the field says a capable
+phone pays almost nothing for the aurora, the spotlight and the blur.
+
+### Stage: give the SVGs the expressiveness the icon font had
+
+The font was 3,939 KB and deserved to go, but it was not only a delivery mechanism — it carried four
+variable axes (`opsz`, `wght`, `FILL`, `GRAD`). `AIcon` renders one fixed path per name, so icons can no
+longer switch to a filled state, respond to weight, or animate per glyph. Restore the parts that earn
+their keep, cheapest first:
+
+1. **Filled variants.** Google serves `.../<name>/fill1/24px.svg` for every symbol. Add a `filled` key
+   alongside `paths` in `app/data/icons.json`, and pick it in `AIcon` with a `filled` prop. Cost: only
+   the icons that need it (an active nav state, a toggled control) — roughly **+0.3–0.6 kB each**, so a
+   dozen is ~4 kB gzipped, still a thousandth of the font.
+2. **Motion that the font could not do.** Each path is now a real DOM node: a CSS transition on
+   `transform`/`opacity` inside the SVG is possible per icon, whereas a ligature glyph offered none.
+   Rotate on open, pulse on change — cheap, and it inherits the motion gate.
+3. **Weight, only if the design asks.** Two paths per icon is 2x the bytes; prefer a `stroke-width`
+   variant on the path or accept one weight. Do not rebuild the variable font to get this.
+4. **Gate it.** `check:icons` must validate the filled set as well as the default one, or a missing
+   variant renders nothing — the same silent-blank failure mode the original gate was built for.
+
+**Explicitly not:** re-adding the font, or any subset of it. The axis that mattered was FILL, and a
+second path is a fraction of the price.
+
 ## Session close — 2026-12-12
 
 **State.** `master` at `f6c75ea`, released as **v1.4.0** (tag pushed, Gates + Build-and-deploy green, live
