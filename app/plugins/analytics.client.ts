@@ -42,7 +42,12 @@ export default defineNuxtPlugin((nuxtApp) => {
   // `analytics:track` with { name }.
   function trackEvent(name: string) {
     if (!name) return
-    send({ kind: 'event', metric: name, value: 1, path })
+    // The page the action happened on. Read from location rather than a shared `path` variable: that one
+    // lives inside the route-change hook and using it here threw "path is not defined" on every click,
+    // which the error toast surfaced to the visitor. A click handler must not depend on another
+    // closure's internals.
+    const where = typeof window !== 'undefined' ? window.location.pathname : ''
+    send({ kind: 'event', metric: name, value: 1, path: where })
   }
 
   document.addEventListener('click', (event) => {
