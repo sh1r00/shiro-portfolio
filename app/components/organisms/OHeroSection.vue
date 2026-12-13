@@ -444,6 +444,41 @@ const HERO_SIZES_REST = '(max-width: 768px) 46vw, 22vw'
   }
 }
 
+/* --- Motion budget -----------------------------------------------------------------------------
+   Measured 2026-12-12 (Lighthouse mobile, 4x CPU throttle): Style & Layout 1.46 s and a single
+   1.91 s long task on the home page, against only 0.50 s of script evaluation. The cost is
+   compositing, and it is concentrated here: two `filter: blur(80px)` blobs on infinite 16 s / 22 s
+   transforms, and a 7 s spotlight pulse over the whole hero. Animating a blurred layer without
+   promoting it makes the browser re-rasterise the blur; the fix is either to promote it or not to
+   animate it at all.
+
+   So: where a real mouse exists, promote the layers once so the transforms run on the compositor.
+   On anything touch-first or phone-width, stop the infinite decorative motion — the blobs still
+   look soft (the blur is static and painted once), they simply stop breathing.
+   ----------------------------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .hero-glow-primary,
+  .hero-glow-secondary {
+    /* Permanent promotion is correct here precisely because the animation never ends. */
+    will-change: transform;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
+  .hero-glow-primary,
+  .hero-glow-secondary,
+  .hero-spotlight {
+    animation: none;
+  }
+
+  /* backdrop-filter forces a backdrop read and a fresh blur every frame the content behind it
+     moves — i.e. on every scroll frame. Replace it with the solid translucent surface declared
+     just above it in the rule, which is visually near-identical at these opacities. */
+  .hero-art-frame {
+    backdrop-filter: none;
+  }
+}
+
 /* --- Interactive hero effects --- */
 .hero-spotlight {
   position: absolute;

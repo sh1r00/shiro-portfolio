@@ -488,6 +488,15 @@ async function share() {
   }
 }
 
+/* Same trade as the hero (see OHeroSection): two 8px backdrop blurs on every card, re-computed on
+   each scroll frame. On touch-first devices the solid surface underneath reads the same. */
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
+  .project-card-live-dot,
+  .project-card-upcoming-dot {
+    backdrop-filter: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .project-card-inner,
   .project-card-image :deep(img),
