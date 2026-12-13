@@ -33,6 +33,31 @@ export default defineNuxtPlugin((nuxtApp) => {
   // interaction-observer implementation, and a wrong INP is worse than a missing one.
   if (!('PerformanceObserver' in window)) return
 
+  // Conversion events. Until now the site could say how many people arrived and nothing about what they
+  // did, so "is this converting?" had no answer. These are the three actions that matter commercially:
+  // sending an enquiry, copying the address, and opening the page aimed at hiring managers.
+  //
+  // Click-level capture is delegated from the document, so a link added tomorrow is measured without
+  // touching this file. Components can report non-click events (a successful form submit) by dispatching
+  // `analytics:track` with { name }.
+  function trackEvent(name: string) {
+    if (!name) return
+    send({ kind: 'event', metric: name, value: 1, path })
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = (event.target as Element | null)?.closest?.('a[href]')
+    if (!target) return
+    const href = target.getAttribute('href') || ''
+    if (href.startsWith('mailto:')) trackEvent('mailto_click')
+    else if (/^\/(es\/|am\/)?employers(\/|$|#)/.test(href)) trackEvent('employers_click')
+    else if (href === '/#contact' || href === '#contact') trackEvent('contact_click')
+  }, { capture: true, passive: true })
+
+  window.addEventListener('analytics:track', ((e: CustomEvent<{ name?: string }>) => {
+    trackEvent(e.detail?.name || '')
+  }) as EventListener)
+
   let lcp = 0
   let cls = 0
   let blocking = 0   // total blocking time, ms

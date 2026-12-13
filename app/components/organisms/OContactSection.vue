@@ -21,6 +21,11 @@ async function handleSubmit() {
   try {
     await $fetch('/api/contact', { method: 'POST', body: { name, email, message } })
     submitted.value = true
+    // A delivered enquiry is the site's only real conversion. Reported from the success path so it
+    // counts outcomes, not attempts.
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('analytics:track', { detail: { name: 'contact_submit' } }))
+    }
     formData.value = { name: '', email: '', message: '' }
   } catch (e: any) {
     error.value = e?.data?.statusMessage || t('contact.error')

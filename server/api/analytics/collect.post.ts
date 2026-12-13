@@ -10,7 +10,9 @@ import { sanitizePath, referrerHost, uaShape } from '../../utils/analytics-rules
 //     makes it useless tomorrow and useless across sites today
 // `lcp_element` must be in this set: an unknown kind falls back to 'pageview' (line below), so a new
 // event type that is not listed here would silently inflate the page count instead of being stored.
-const OK_KINDS = new Set(['pageview', 'vital', 'lcp_element'])
+// 'event' is a conversion marker: a named action, not a page view. It is in the allowlist because
+// an unknown kind silently becomes 'pageview' below - adding a new event must never inflate traffic.
+const OK_KINDS = new Set(['pageview', 'vital', 'lcp_element', 'event'])
 
 
 export default defineEventHandler(async (event) => {
@@ -37,7 +39,7 @@ export default defineEventHandler(async (event) => {
   // 'vital' carries a short metric name ('lcp'); 'lcp_element' carries an element descriptor
   // ('img.hero-visual-primary'), which needs more room but is still clamped.
   const metric = typeof body.metric === 'string'
-    ? body.metric.slice(0, kind === 'lcp_element' ? 64 : 12)
+    ? body.metric.slice(0, kind === 'lcp_element' ? 64 : kind === 'event' ? 32 : 12)
     : ''
   const value = typeof body.value === 'number' && Number.isFinite(body.value) ? body.value : null
 
