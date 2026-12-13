@@ -200,3 +200,25 @@ body::after {
     opacity: 0.7;
   }
 }
+
+/* --- ?hero=simple — the measurement switch ---------------------------------------------------------
+   Drops the hero's decorative layers so their cost can be measured on the same page without them.
+   Nothing is deleted: remove the query param and the hero is exactly as designed.
+
+   This lives in the GLOBAL stylesheet on purpose. The first attempt put it inside the component's
+   scoped block as `:global(html[data-hero-effects="off"]) .hero-glow`, and Vue's scoped transform
+   compiled that down to `html[data-hero-effects="off"]` alone — the descendant selector was dropped,
+   so the rule matched <html> and nothing else, and every layer kept painting (verified in the browser:
+   glow=block, backdrop=blur(14px) with the flag on). Here the same selector is 0,2,1 against the
+   scoped `.hero-glow[data-v-x]` at 0,2,0, so it wins without !important.
+   ------------------------------------------------------------------------------------------------- */
+html[data-hero-effects="off"] .hero-glow,
+html[data-hero-effects="off"] .hero-spotlight,
+html[data-hero-effects="off"] .hero-grid,
+html[data-hero-effects="off"] .hero-orbit {
+  display: none;
+}
+
+html[data-hero-effects="off"] .hero-art-frame {
+  backdrop-filter: none;
+}

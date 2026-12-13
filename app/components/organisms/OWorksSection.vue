@@ -104,15 +104,16 @@ onBeforeUnmount(() => { if (highlightTimer) clearTimeout(highlightTimer) })
           </h3>
           <p>{{ t('works.upcoming_desc') }}</p>
         </div>
-        <div class="works-projects-grid">
-          <MProjectCard
+        <!-- One row each, not a full card: an entry that cannot be visited should not take the same
+             attention as finished work (reasoning lives in MUpcomingBanner). -->
+        <div class="flex flex-col gap-3">
+          <MUpcomingBanner
             v-for="project in upcoming"
             :key="project.id"
             :title="project.title"
-            :url="project.url"
+            :url="project.url || undefined"
             :thumbnail="project.thumbnail || undefined"
-            :is-upcoming="true"
-                      :work-id="project.id"
+            :work-id="project.id"
           />
         </div>
       </div>

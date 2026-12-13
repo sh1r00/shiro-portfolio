@@ -31,6 +31,22 @@ function jumpToSection(event: MouseEvent, id: string) {
   history.replaceState(null, '', `#${id}`)
 }
 
+// Effects switch, kept deliberately: `?hero=simple` drops the decorative layers (glow blobs, spotlight,
+// the masked grid) so the cost of those layers can be measured against the same page without them.
+// Nothing is deleted — remove the param and the hero is exactly as designed. This exists because the
+// profile (2026-12-12) showed ~790 ms of browser paint work on mobile and no expensive JavaScript at all:
+// the only way to attribute it was to toggle each layer.
+const simpleHero = ref(false)
+onMounted(() => {
+  const wanted = new URLSearchParams(window.location.search).get('hero') === 'simple'
+  simpleHero.value = wanted
+  // data attribute rather than a class so the CSS can target it without specificity fights.
+  document.documentElement.dataset.heroEffects = wanted ? 'off' : 'on'
+})
+onBeforeUnmount(() => {
+  delete document.documentElement.dataset.heroEffects
+})
+
 const HERO_SIZES_PRIMARY = '(max-width: 768px) 92vw, 44vw'
 const HERO_SIZES_REST = '(max-width: 768px) 46vw, 22vw'
 </script>
