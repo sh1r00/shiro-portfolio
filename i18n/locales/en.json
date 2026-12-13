@@ -206,7 +206,7 @@
   },
   "consent": {
     "title": "Cookies",
-    "body": "One cookie keeps you signed in. A second one recognises returning visits, and is only set if you allow it. Declining still counts your visit, anonymously.",
+    "body": "One cookie keeps you signed in. Analytics is optional — declining still counts you anonymously.",
     "details": "What each category does",
     "necessary": "Necessary",
     "analytics": "Analytics",

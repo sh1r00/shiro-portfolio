@@ -206,7 +206,7 @@
   },
   "consent": {
     "title": "Cookies",
-    "body": "Una cookie te mantiene con la sesión abierta. Otra reconoce visitas recurrentes y solo se instala si lo permites. Si la rechazas, tu visita se cuenta igual, de forma anónima.",
+    "body": "Una cookie mantiene tu sesión. La analítica es opcional: si la rechazas, tu visita se cuenta de forma anónima.",
     "details": "Qué hace cada categoría",
     "necessary": "Necesarias",
     "analytics": "Analíticas",
