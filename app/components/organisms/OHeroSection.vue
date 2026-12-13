@@ -18,6 +18,19 @@ const webpSet = (src: string) =>
     .map((v) => `${v.src} ${v.w}w`)
     .join(', ')
 
+// Jump to a section on this page. `to="/#works"` is a *redundant* navigation when we are already on "/",
+// so the router does not scroll and the click did nothing (measured 2026-12-12: scrollY stayed 0). Keep the
+// href for no-JS, middle-click and "open in new tab", and intercept only the plain left-click.
+function jumpToSection(event: MouseEvent, id: string) {
+  if (typeof document === 'undefined') return
+  const target = document.getElementById(id)
+  if (!target) return
+  event.preventDefault()
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+  history.replaceState(null, '', `#${id}`)
+}
+
 const HERO_SIZES_PRIMARY = '(max-width: 768px) 92vw, 44vw'
 const HERO_SIZES_REST = '(max-width: 768px) 46vw, 22vw'
 </script>
@@ -48,7 +61,7 @@ const HERO_SIZES_REST = '(max-width: 768px) 46vw, 22vw'
         </h1>
         <p class="hero-subtitle">{{ t('hero.subtitle') }}</p>
         <div class="hero-actions">
-          <AButton v-magnetic to="/#works" variant="filled" size="lg">{{ t('hero.cta_works') }} <span aria-hidden="true">↗</span></AButton>
+          <AButton v-magnetic to="/#works" variant="filled" size="lg" @click="jumpToSection($event, 'works')">{{ t('hero.cta_works') }} <span aria-hidden="true">↗</span></AButton>
           <AButton v-magnetic to="/#contact" variant="outlined" size="lg">{{ t('hero.cta_contact') }}</AButton>
         </div>
         <div class="hero-proof" aria-hidden="true">
@@ -59,7 +72,13 @@ const HERO_SIZES_REST = '(max-width: 768px) 46vw, 22vw'
       </div>
 
       <div v-parallax="0.12" class="hero-art" aria-label="Selected project previews">
-        <div v-tilt="5" class="hero-art-frame">
+        <NuxtLink
+          v-tilt="5"
+          to="/#works"
+          class="hero-art-frame"
+          :aria-label="t('hero.cta_works')"
+          @click="jumpToSection($event, 'works')"
+        >
           <div class="hero-art-topline">
             <span class="hero-art-label">SELECTED WORK</span>
             <span class="hero-art-mark" aria-hidden="true">✳</span>
@@ -88,15 +107,15 @@ const HERO_SIZES_REST = '(max-width: 768px) 46vw, 22vw'
           </div>
           <div class="hero-art-footer">
             <span>Design-minded engineering</span>
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true" class="hero-art-arrow">↗</span>
           </div>
-        </div>
+        </NuxtLink>
         <span class="hero-orbit hero-orbit-one" aria-hidden="true" />
         <span class="hero-orbit hero-orbit-two" aria-hidden="true" />
       </div>
     </div>
 
-    <NuxtLink to="/#works" class="hero-scroll-cue" :aria-label="t('hero.scroll')">
+    <NuxtLink to="/#works" class="hero-scroll-cue" :aria-label="t('hero.scroll')" @click="jumpToSection($event, 'works')">
       <span>{{ t('hero.scroll') }}</span>
       <span class="hero-scroll-cue-chevron" aria-hidden="true">↓</span>
     </NuxtLink>
@@ -256,6 +275,9 @@ const HERO_SIZES_REST = '(max-width: 768px) 46vw, 22vw'
 .hero-art-frame {
   position: relative;
   z-index: 1;
+  display: block;
+  color: inherit;
+  text-decoration: none;
   padding: clamp(1rem, 2.5vw, 1.75rem);
   border: 1px solid rgb(0 0 0 / 75%);
   border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 75%, transparent);
@@ -265,6 +287,15 @@ const HERO_SIZES_REST = '(max-width: 768px) 46vw, 22vw'
   box-shadow: 0 2rem 5rem -2.5rem rgb(0 0 0 / 35%);
   box-shadow: 0 2rem 5rem -2.5rem color-mix(in srgb, var(--md-sys-color-on-surface) 35%, transparent);
   backdrop-filter: blur(14px);
+}
+
+.hero-art-arrow {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-art-frame:hover .hero-art-arrow,
+.hero-art-frame:focus-visible .hero-art-arrow {
+  transform: translate(3px, -3px);
 }
 
 .hero-art-topline,
