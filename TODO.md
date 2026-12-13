@@ -6,6 +6,51 @@
 >
 > Last full sweep: **2026-12-12** (repo at `987eed9`, production `shiro-portfolio.rasisg.workers.dev`).
 
+## Performance: lab vs field — read this before optimising anything else (2026-12-12)
+
+**The site is fast for real people. Lighthouse says otherwise, and Lighthouse is measuring a device nobody uses.**
+
+| | Lighthouse mobile (simulated 4x CPU + slow 4G) | Real browser, same viewport 390x844 |
+|---|---|---|
+| LCP | 3.3 s | **360–504 ms** |
+| CLS | 0 | **0.0001** |
+| LCP element | not reported | **`img` — `/img/shop-tulu-480.webp`** |
+
+Field numbers above come from a real production visit, captured by the site's own first-party analytics
+(`kind='vital'`, `metric='lcp'`). That is the number a visitor experiences; the 3.3 s is a lab profile.
+
+**Three fixes were built chasing the lab number and none of them moved it** — the hero decoration gate,
+the consent copy shortening, and the consent notice's first-paint render. Each was justified by
+dev-server measurement, and each was falsified by the throttled production run. The lesson is at the top
+of `nuxt4-lighthouse-perf`: never diagnose LCP from a dev server, and never treat a simulated score as a
+user complaint.
+
+### Where the score actually stands
+
+Mobile **~70** · desktop **~83** · a11y/BP/SEO **100** · 479 KiB · **zero third-party requests** ·
+CLS ~0. The score gap is a synthetic-CPU artefact. Improving it further means optimising for a 4x
+throttled phone: fewer DOM nodes, fewer images in the first paint, a simpler first screen. That is a
+design decision, not a defect.
+
+### Reading the field data (decision (c))
+
+The instrumentation ships as of `v1.4.9`. To see which element is really the LCP, call the admin
+aggregate — it now returns `lcpElements` alongside `vitals`:
+
+```
+# 1. session
+curl -s -X POST https://shiro-portfolio.rasisg.workers.dev/api/admin/login \
+  -H 'content-type: application/json' --data '{"password":"<admin password>"}' -c /tmp/c.txt
+# 2. aggregate: look at .lcpElements and .vitals
+curl -s -b /tmp/c.txt https://shiro-portfolio.rasisg.workers.dev/api/admin/analytics | jq '{lcpElements, vitals}'
+```
+
+`lcp_element` is an additive event kind on the existing `metric`/`value` columns — no schema change, and
+every existing admin query filters `kind` explicitly, so nothing else moved.
+
+**Decision taken 2026-12-12:** accept the lab score, keep the field reality, and let this data accumulate
+before spending more on performance. Revisit only if the field LCP climbs above ~2.5 s.
+
 ## Session close — 2026-12-12
 
 **State.** `master` at `f6c75ea`, released as **v1.4.0** (tag pushed, Gates + Build-and-deploy green, live
