@@ -38,7 +38,7 @@ const LOCALISED_ROUTES = [
   '/agent-skills',
   '/blog',
   '/case-studies',
-  '/hire',
+  '/employers',
   '/method',
   // Blog bodies are markdown files imported with ?raw, so they cannot break a template literal
   // the way the case-study bodies did — but they are prerendered for the same reason: they are

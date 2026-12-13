@@ -7,19 +7,27 @@
 //
 // A 301 at the edge is the honest answer. This cannot be a `routeRules` redirect because the pages are
 // prerendered — there is no rendered route to attach the rule to, so the rewrite happens before routing.
-const MOVED = '/work'
+// Retired public URLs and where they went. Both renames came from the same cause: the label in the nav
+// described an audience the URL did not (/work for "Case studies", /hire for a page now aimed specifically
+// at hiring managers). Old paths stay as permanent redirects — they are in search indexes, in emails and
+// on a printed resume QR code.
+const MOVED = {
+  '/work': '/case-studies',
+  '/hire': '/employers',
+}
 
 export default defineEventHandler((event) => {
   const path = event.path || ''
-  if (path !== MOVED && !path.startsWith(`${MOVED}/`)) return
 
-  // Numeric ids are share hops, not old case-study slugs. `work-routes.ts` owns them: crawlers get the
-  // project's own OG tags, humans get a 302 to /#work-<id> so they land on the card. Middleware runs in
-  // filename order, so without this guard the 301 below swallowed the hop and sent /work/7 to
-  // /case-studies/7, which does not exist.
-  const tail = path.slice(MOVED.length).replace(/^\//, '').replace(/\/$/, '')
-  if (tail && /^\d+$/.test(tail)) return
+  for (const [from, to] of Object.entries(MOVED)) {
+    if (path !== from && !path.startsWith(`${from}/`)) continue
 
-  const target = `/case-studies${path.slice(MOVED.length)}`
-  return sendRedirect(event, target || '/case-studies', 301)
+    // Numeric ids under /work are share hops, not old case-study slugs. `work-routes.ts` owns them:
+    // crawlers get the project's own OG tags, humans get a 302 to /#work-<id>. Middleware runs in filename
+    // order, so without this guard the 301 swallowed the hop and sent /work/7 to /case-studies/7, 404.
+    const tail = path.slice(from.length).replace(/^\//, '').replace(/\/$/, '')
+    if (from === '/work' && tail && /^\d+$/.test(tail)) return
+
+    return sendRedirect(event, `${to}${path.slice(from.length)}` || to, 301)
+  }
 })

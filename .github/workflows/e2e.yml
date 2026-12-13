@@ -9,7 +9,7 @@
 #   - `npm run dev` is faithful for routing but is not the artefact that ships.
 #
 # `wrangler dev` against the built Worker IS the same runtime as production. Verified by hand before
-# this job existed: `/` `/hire` `/work/shop-tulu` 200, `/api/works` 200 with real Turso rows, `/admin`
+# this job existed: `/` `/employers` `/case-studies/shop-tulu` 200, `/api/works` 200 with real Turso rows, `/admin`
 # 302 to `/admin/login`, `/admin/login` 200 with the form. Suite: 2 of 3 passed, and the third failed on
 # `getByLabel('Title')` — a real missing label association in OAdminItems.vue, since fixed.
 #

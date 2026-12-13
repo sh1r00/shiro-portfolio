@@ -157,7 +157,7 @@ jobs:
         run: |
           set -eu
           base="${{ vars.NUXT_PUBLIC_SITE_URL }}"
-          for path in / /agent-skills /case-studies /case-studies/shop-tulu /blog /sitemap.xml /robots.txt; do
+          for path in / /agent-skills /case-studies /case-studies/shop-tulu /employers /blog /sitemap.xml /robots.txt; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$base$path")
             echo "$path -> $code"
             [ "$code" = "200" ] || { echo "::error::$path returned $code"; exit 1; }
@@ -165,6 +165,9 @@ jobs:
           # /work/<slug> was the public case-study URL until 2026-12-12. It must keep redirecting:
           # links and search results still point at it, and a silent 404 there is a lost reader.
           moved=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$base/work/shop-tulu")
+          hired=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$base/hire")
+          echo "/hire -> $hired (expect 301)"
+          [ "$hired" = "301" ] || { echo "::error::/hire returned $hired, expected 301"; exit 1; }
           echo "/work/shop-tulu -> $moved (expect 301)"
           [ "$moved" = "301" ] || { echo "::error::/work/shop-tulu returned $moved, expected 301"; exit 1; }
 
@@ -198,7 +201,7 @@ jobs:
         run: |
           set -eu
           base="${{ vars.NUXT_PUBLIC_SITE_URL }}"
-          for path in / /agent-skills /case-studies /case-studies/shop-tulu /blog /sitemap.xml /robots.txt; do
+          for path in / /agent-skills /case-studies /case-studies/shop-tulu /employers /blog /sitemap.xml /robots.txt; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$base$path")
             echo "$path -> $code"
             [ "$code" = "200" ] || { echo "::error::$path returned $code"; exit 1; }

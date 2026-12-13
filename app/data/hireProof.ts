@@ -1,5 +1,5 @@
 // Proof for the recruiter page. Every number here was measured against the live site and appears in
-// that project's case study — nothing reaches /hire that is not defensible on /work/<slug>.
+// that project's case study — nothing reaches /employers that is not defensible on /work/<slug>.
 export interface HireProof {
   slug: string
   name: string

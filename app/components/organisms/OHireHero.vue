@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Recruiter landing page hero. Two actions only: write to me, or take the resume.
-// One ask per surface — the whole point of /hire is that a hiring manager does not have to hunt.
+// One ask per surface — the whole point of /employers is that a hiring manager does not have to hunt.
 const { t } = useI18n()
 
 const EMAIL = 'rasisg@gmail.com'

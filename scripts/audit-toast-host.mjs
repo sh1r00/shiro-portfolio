@@ -17,7 +17,7 @@ const BASE = (process.argv.slice(2).find((a) => !a.startsWith('-')) || 'https://
 const ROUTES = [
   { path: '/', kind: 'homepage (SSR)' },
   { path: '/work/shop-tulu', kind: 'case study (prerendered)' },
-  { path: '/hire', kind: 'hire (prerendered)' },
+  { path: '/employers', kind: 'employers (prerendered)' },
   { path: '/agent-skills', kind: 'agent skills (prerendered)' },
   { path: '/blog', kind: 'blog index (prerendered)' },
 ]

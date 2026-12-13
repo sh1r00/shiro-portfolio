@@ -31,7 +31,7 @@ const currentYear = new Date().getFullYear()
             >
               {{ t('consent.reopen') }}
             </button>
-            <NuxtLink to="/hire" class="inline-flex min-h-6 items-center text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-primary)]">
+            <NuxtLink to="/employers" class="inline-flex min-h-6 items-center text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-primary)]">
               {{ t('footer.hire') }}
             </NuxtLink>
             <NuxtLink to="/workload" class="inline-flex min-h-6 items-center text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-primary)]">

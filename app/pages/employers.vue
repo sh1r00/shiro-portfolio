@@ -1,5 +1,8 @@
 <script setup lang="ts">
-// /hire — the page the QR code on the resume points to.
+// /employers — the page the QR code on the resume points to, for hiring managers.
+//
+// Was /hire until 2026-12-12. The audience is specifically people who hire developers into a team;
+// freelance client enquiries belong on /#contact, which is a different reader with a different ask.
 //
 // Deliberately composition-only: three organisms, no inline sections. It exists because the QR used to
 // drop a hiring manager on a portfolio homepage built for clients, where the first thing they saw was
@@ -10,7 +13,7 @@ const { t } = useI18n()
 const siteUrl = useRuntimeConfig().public.siteUrl
 // Canonical + hreflang have to be declared by the page that ships, not only by app.vue: a global
 // call attaches them to the shell, and the prerendered page goes out without them. Measured
-// 2026-12-12 on production: /hire, /case-studies and /method carried no canonical and no hreflang
+// 2026-12-12 on production: /employers, /case-studies and /method carried no canonical and no hreflang
 // at all, which is the one tag that stops duplicate-content consolidation across the workers.dev
 // alias and the custom domain.
 const head = useLocaleHead({ seo: true })
@@ -36,7 +39,7 @@ useHead(() => ({
           name: 'Ras Mikael',
           jobTitle: 'Full Stack Engineer',
           email: 'mailto:rasisg@gmail.com',
-          url: `${siteUrl}/hire`,
+          url: `${siteUrl}/employers`,
           address: { '@type': 'PostalAddress', addressLocality: 'Alexandria', addressRegion: 'VA', addressCountry: 'US' },
           knowsLanguage: ['English', 'Amharic', 'Italian'],
           knowsAbout: ['Nuxt', 'Vue', 'TypeScript', 'Node.js', 'Cloudflare Workers', 'PostgreSQL'],
