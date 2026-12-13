@@ -1,3 +1,46 @@
+## HANDOFF — start here (written 2026-12-12, end of session)
+
+### State
+Live at **v1.8.4** (`32c7199`), 183 routes, 29/29 unit tests, six build gates green, tree clean.
+Field truth: **LCP 0.44–0.53 s · TBT 62–121 ms · CLS 0.0001** · 479 KiB · **zero third-party requests** ·
+100/100/100 a11y·BP·SEO. Lab mobile is ~70 and that gap is documented, not pursued.
+
+### Finish here (in priority order)
+
+1. **`/#contact` still speaks to nobody in particular.** `/employers` now owns hiring managers; the contact
+   form must read as a **freelance client** enquiry. Until it does, the audience split is nominal. Copy work,
+   en/es/am, same lockstep rule.
+2. **The Amharic `/employers` strings are machine-drafted and need a native read.** They render correctly;
+   correctness of tone is unverified. Flagged three times — do not let it drift into "done".
+3. **Case studies carry stale "what is still wrong" lists** — sitemaps on credit-wiz / shop-tulu /
+   kphone-marketing and the dice-arena stale deploy are all fixed but still read as open in places. Move each
+   to "Fixed on <date>", keep the lesson.
+4. **Nothing links the two corpora both ways.** Blog posts cite case studies; case studies should close with
+   "the method behind this measurement →" to the relevant post.
+5. **`sync-installed-agent-skills.ps1` reported every agent in sync while three new reference files were
+   missing from all four mirrors.** Copying `-Recurse` was not the problem; the pool refresh is. Investigate
+   before trusting the next sync.
+
+### Then: apply the same full audit to **yield-grid**
+
+Same five axes, same method — **probe live, never the build artefact**:
+
+- **Efficiency** — field vitals first (`lcp`, `tbt`, `cls` via the site's own beacon if it has one; add the
+  instrumentation if not), then Lighthouse as a floor. Compare lab against field before believing either.
+- **Security** — HSTS, XFO, nosniff, `Referrer-Policy`, `Permissions-Policy`, `COOP`, `Vary`, CSP (header or
+  meta, and what it allows): probe the response, do not read `_headers`.
+- **SEO** — title/description/canonical/hreflang, JSON-LD (site-level *and* per page), sitemap, robots, a real
+  404, and **the social card each page actually shares** (og:image + twitter:image, absolute).
+- **Convertibility** — count the links that lead *away* versus the one that converts; check the CTA is
+  reachable from the nav; confirm conversion **events** exist, because a funnel you cannot measure is a guess.
+- **Aesthetics** — motion gated by capability (`prefers-reduced-motion` first, hardware second), filled icon
+  states where they carry meaning, and no effect that costs more than it gives on a real device.
+
+Known starting points on that repo: the YieldGrid homepage sent `Cache-Control: no-store` (TTL fix shipped in
+`0032b80`, drop not yet proved against a post-deploy traffic window), its TTFB was the slowest in the
+portfolio at 0.588 s, and one homepage image had no `alt`. Re-measure rather than trusting those — they are
+from 2026-12-10.
+
 # TODO — verified open work
 
 > **Rule for this file:** nothing stays here on memory. Every entry was re-derived from the repository
