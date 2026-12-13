@@ -6,6 +6,15 @@ import content from './content.generated.json'
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'the-number-that-lied-to-us',
+    title: 'The number that lied to us',
+    description: 'Lighthouse said 3.3 seconds. The field said 0.36. Three fixes aimed at the lab number changed nothing — and the reason is worth more than the score.',
+    date: '2026-12-12',
+    tags: ['performance', 'measurement'],
+    readingMinutes: 5,
+    body: content.blog['the-number-that-lied-to-us'],
+  },
+  {
     slug: 'page-speed-is-two-numbers',
     title: 'Page speed is two numbers, not one',
     description: 'Server response time and browser work are different problems with different fixes. Most audits confuse them.',
