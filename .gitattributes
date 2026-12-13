@@ -1,0 +1,4 @@
+# app/data/content.generated.json is built output that is tracked on purpose (prerendered pages import it),
+# and the build writes it with CRLF on Windows. Without this, git reports the file modified after every build
+# while `git diff` shows no content change — a phantom diff that trains reviewers to ignore `git status`.
+*.json text eol=lf

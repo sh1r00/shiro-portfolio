@@ -169,6 +169,14 @@
       "thumbnail": "/img/bike-store.png",
       "kind": "template",
       "sortOrder": 18
+    },
+    {
+      "id": 26,
+      "title": "Shiro Portfolio",
+      "url": "https://shiro-portfolio.rasisg.workers.dev",
+      "thumbnail": "/img/og/section-case-studies.png",
+      "kind": "live",
+      "sortOrder": -1
     }
   ]
 }
