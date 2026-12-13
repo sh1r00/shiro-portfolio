@@ -40,14 +40,20 @@ export default defineNuxtPlugin((nuxtApp) => {
   // Click-level capture is delegated from the document, so a link added tomorrow is measured without
   // touching this file. Components can report non-click events (a successful form submit) by dispatching
   // `analytics:track` with { name }.
+  // `path` belongs to the flush() closure sixty lines down. Two callers outside it referenced the name
+  // anyway — the click handler (added yesterday) and the LCP-element observer (added with the LCP
+  // instrumentation) — so both threw "path is not defined" on every page load and every click. The toast
+  // surfaced it to the visitor; the silent half is that lcp_element never once reached the server, which
+  // is why that event never appeared in the admin aggregate.
+  const where = () => (typeof window !== 'undefined' ? window.location.pathname : '')
+
   function trackEvent(name: string) {
     if (!name) return
     // The page the action happened on. Read from location rather than a shared `path` variable: that one
     // lives inside the route-change hook and using it here threw "path is not defined" on every click,
     // which the error toast surfaced to the visitor. A click handler must not depend on another
     // closure's internals.
-    const where = typeof window !== 'undefined' ? window.location.pathname : ''
-    send({ kind: 'event', metric: name, value: 1, path: where })
+    send({ kind: 'event', metric: name, value: 1, path: where() })
   }
 
   document.addEventListener('click', (event) => {
@@ -80,7 +86,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         if (el && el.tagName) {
           const cls = (el.getAttribute('class') || '').split(/\s+/).filter(Boolean)[0] || ''
           const label = `${el.tagName.toLowerCase()}${cls ? '.' + cls : ''}`.replace(/[^a-z0-9.\-_]/gi, '').slice(0, 48)
-          if (label) send({ kind: 'lcp_element', metric: label, value: Math.round(entry.startTime), path })
+          if (label) send({ kind: 'lcp_element', metric: label, value: Math.round(entry.startTime), path: where() })
         }
       }
     }).observe({ type: 'largest-contentful-paint', buffered: true })
