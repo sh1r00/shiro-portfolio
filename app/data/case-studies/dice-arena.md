@@ -161,4 +161,4 @@ And the paperwork was not lost — it had been written and never sent. The instr
 
 ---
 
-**Related:** The same shape of finding, with a different asset: [kPhone Marketing](/work/kphone-marketing) loads a 5,272 KB icon font so the browser can draw about fifteen symbols. Both are one oversized file disguised as an implementation detail.
+**Related:** The same shape of finding, with a different asset: [kPhone Marketing](/case-studies/kphone-marketing) loads a 5,272 KB icon font so the browser can draw about fifteen symbols. Both are one oversized file disguised as an implementation detail.

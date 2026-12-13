@@ -14,7 +14,7 @@ Most security claims on the web cannot be checked by the person reading them. Th
 
 ## The awkward part
 
-A site that looks professional can be missing all four. We found one this month and the cause was not laziness: the headers had been written, committed, and **never deployed** — the live build was eleven days older than the code. [Dice Arena's case study](/work/dice-arena).
+A site that looks professional can be missing all four. We found one this month and the cause was not laziness: the headers had been written, committed, and **never deployed** — the live build was eleven days older than the code. [Dice Arena's case study](/case-studies/dice-arena).
 
 So the check is two-part. Confirm the headers exist on the live response, and confirm the deployed build is current. The first is a curl; the second is a deploy log.
 

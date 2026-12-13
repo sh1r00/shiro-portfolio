@@ -14,7 +14,6 @@ interface NavItem {
 const navItems: NavItem[] = [
   { key: 'home', to: '/#home' },
   { key: 'works', to: '/#works' },
-  { key: 'screenshots', to: '/#screenshots' },
   { key: 'skills', to: '/#skills' },
   { key: 'agentSkills', to: '/agent-skills' },
   { key: 'caseStudies', to: '/case-studies' },

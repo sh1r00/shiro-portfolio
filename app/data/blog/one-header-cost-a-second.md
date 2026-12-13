@@ -12,7 +12,7 @@ The same site's calculator pages were sending something much healthier:
 
     Cache-Control: public, max-age=0, s-maxage=30, stale-while-revalidate=120
 
-Thirty seconds of shared caching, with a two-minute window where an old copy is served while a fresh one is fetched. [The YieldGrid case study](/work/yieldgrid-research) has the full measurement.
+Thirty seconds of shared caching, with a two-minute window where an old copy is served while a fresh one is fetched. [The YieldGrid case study](/case-studies/yieldgrid-research) has the full measurement.
 
 ## The trap
 

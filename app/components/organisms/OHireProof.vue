@@ -16,7 +16,7 @@ const { t } = useI18n()
       <NuxtLink
         v-for="item in hireProof"
         :key="item.slug"
-        :to="`/work/${item.slug}`"
+        :to="`/case-studies/${item.slug}`"
         class="group rounded-2xl border border-[var(--md-sys-color-outline-variant)] p-4 transition-colors hover:border-[var(--md-sys-color-primary)]"
       >
         <div class="flex items-baseline justify-between gap-3">

@@ -17,7 +17,7 @@ import { caseStudies } from '~/data/caseStudies'
         <NuxtLink
           v-for="c in caseStudies"
           :key="c.slug"
-          :to="`/blog/${c.slug}`"
+          :to="`/case-studies/${c.slug}`"
           class="case-study-card"
         >
           <h3>{{ c.title }}</h3>

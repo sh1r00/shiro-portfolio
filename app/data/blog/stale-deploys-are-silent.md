@@ -2,7 +2,7 @@ The most dangerous thing about a stale deployment is that it works.
 
 We audited a game site and reported four missing headers: content security policy, forced HTTPS, a cache directive and a sitemap. The obvious reading is carelessness.
 
-It was not. Three of those four had been written and committed. The deployed build was **eleven days older than the repository**, and had never been replaced. [Full case study](/work/dice-arena).
+It was not. Three of those four had been written and committed. The deployed build was **eleven days older than the repository**, and had never been replaced. [Full case study](/case-studies/dice-arena).
 
 Nothing errored. Nothing looked wrong. Visitors got a site that was simply less protected than its own code.
 

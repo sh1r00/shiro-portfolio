@@ -6,7 +6,7 @@ A storefront we audited transferred **1,630 KB** across 38 requests. The breakdo
 - 235 KB JavaScript
 - 54 KB CSS
 
-Four out of five bytes were photographs. Every conversation about "the JavaScript bundle" was, at best, an argument about the remaining 18%. [The full measurement](/work/shop-tulu).
+Four out of five bytes were photographs. Every conversation about "the JavaScript bundle" was, at best, an argument about the remaining 18%. [The full measurement](/case-studies/shop-tulu).
 
 ## The single worst offender
 

@@ -44,7 +44,7 @@ const LOCALISED_ROUTES = [
   // the way the case-study bodies did — but they are prerendered for the same reason: they are
   // static prose and should not wait for a runtime.
   ...BLOG_SLUGS.map((slug) => `/blog/${slug}`),
-  ...caseStudies.map((c) => `/work/${c.slug}`),
+  ...caseStudies.map((c) => `/case-studies/${c.slug}`),
 ]
 
 // prefix_except_default: the default locale is served unprefixed, every other locale carries its

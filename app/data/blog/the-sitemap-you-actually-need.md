@@ -2,7 +2,7 @@ A sitemap is the least glamorous file on a website and one of the highest-levera
 
 We measured a storefront with eight customer-facing pages — about, services, returns, contact, terms, privacy, help, search — and a sitemap containing **one URL**: the homepage.
 
-Nothing was broken. Every page was reachable by following links. But a sitemap is the difference between "search engines may find these" and "search engines have been told these exist". [Shop Tulu's case study](/work/shop-tulu) shows the rest of that audit.
+Nothing was broken. Every page was reachable by following links. But a sitemap is the difference between "search engines may find these" and "search engines have been told these exist". [Shop Tulu's case study](/case-studies/shop-tulu) shows the rest of that audit.
 
 ## What good looks like
 

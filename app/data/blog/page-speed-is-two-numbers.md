@@ -4,9 +4,9 @@ When someone says "the site is slow", they are usually describing one of two com
 
 We measured two sites this month that fail in opposite directions.
 
-The storefront answers in **0.147 seconds** — quick by any standard — then takes **1.63 MB** to finish, four fifths of it photographs. [The Shop Tulu case study](/work/shop-tulu) goes through it.
+The storefront answers in **0.147 seconds** — quick by any standard — then takes **1.63 MB** to finish, four fifths of it photographs. [The Shop Tulu case study](/case-studies/shop-tulu) goes through it.
 
-A game transfers only **414 KB** and still takes **2.85 seconds** to become interactive, because 86% of what it ships is JavaScript that has to run before anything responds. [Dice Arena](/work/dice-arena) is the opposite failure.
+A game transfers only **414 KB** and still takes **2.85 seconds** to become interactive, because 86% of what it ships is JavaScript that has to run before anything responds. [Dice Arena](/case-studies/dice-arena) is the opposite failure.
 
 Tuning the server would not help the second site at all. Compressing images would not help the first one's interactivity problem.
 

@@ -132,4 +132,4 @@ None of this is broken. It is a shop that works, carrying a suitcase it does not
 
 ---
 
-**Related:** [Credit Wiz](/work/credit-wiz) had the mirror-image failure — no sitemap at all — and is now fixed as well. [YieldGrid](/work/yieldgrid-research) decided its caching per page in the same haphazard spirit: one header, two opposite intentions.
+**Related:** [Credit Wiz](/case-studies/credit-wiz) had the mirror-image failure — no sitemap at all — and is now fixed as well. [YieldGrid](/case-studies/yieldgrid-research) decided its caching per page in the same haphazard spirit: one header, two opposite intentions.

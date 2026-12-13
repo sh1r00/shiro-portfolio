@@ -28,7 +28,7 @@ export default defineEventHandler(async (event) => {
     '/method',
     '/blog',
     ...blogPosts.map((p) => `/blog/${p.slug}`),
-    ...caseStudies.map((c) => `/work/${c.slug}`),
+    ...caseStudies.map((c) => `/case-studies/${c.slug}`),
   ]
 
   const localisedUrls = localised.flatMap((path) =>

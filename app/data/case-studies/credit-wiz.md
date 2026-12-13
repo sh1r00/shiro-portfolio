@@ -111,4 +111,4 @@ The one thing missing is the index card that tells search engines which pages ex
 
 ---
 
-**Related:** The mirror image of this defect was in [Shop Tulu](/work/shop-tulu): its sitemap existed, declared ten URLs, and pointed every one of them at `localhost:3000` — also fixed on 10 December 2026. Between the two, the lesson is that nobody checked what a crawler actually receives.
+**Related:** The mirror image of this defect was in [Shop Tulu](/case-studies/shop-tulu): its sitemap existed, declared ten URLs, and pointed every one of them at `localhost:3000` — also fixed on 10 December 2026. Between the two, the lesson is that nobody checked what a crawler actually receives.
