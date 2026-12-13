@@ -32,14 +32,24 @@ useHead(() => ({
 </script>
 
 <template>
+  <!--
+    Hydration budget (measured 2026-12-12, Lighthouse mobile, 4x CPU):
+    the page still carried a 0.59 s long task attributed to the document. It is NOT the payload —
+    inline scripts total 2,150 bytes and __NUXT_DATA__ is 627 bytes, because Nuxt already writes
+    per-route _payload.json. It is hydration: all ten organisms mounted their JS at once.
+
+    Everything below the hero is now lazily hydrated on visibility. The server still renders all of
+    it, so the HTML a crawler reads is unchanged — only the JavaScript work is deferred until a
+    section is about to be seen. The hero and the marquee stay eager: they are above the fold.
+  -->
   <OHeroSection />
   <MMarquee />
-  <OStatsSection v-reveal />
-  <OWorksSection v-reveal />
-  <OCaseStudiesSection v-reveal />
-  <OScreenshotsCarousel v-reveal />
-  <OSkillsSection v-reveal />
-  <OAgentSkillsSection v-reveal />
-  <OAboutSection v-reveal />
-  <OContactSection v-reveal />
+  <LazyOStatsSection v-reveal hydrate-on-visible />
+  <LazyOWorksSection v-reveal hydrate-on-visible />
+  <LazyOCaseStudiesSection v-reveal hydrate-on-visible />
+  <LazyOScreenshotsCarousel v-reveal hydrate-on-visible />
+  <LazyOSkillsSection v-reveal hydrate-on-visible />
+  <LazyOAgentSkillsSection v-reveal hydrate-on-visible />
+  <LazyOAboutSection v-reveal hydrate-on-visible />
+  <LazyOContactSection v-reveal hydrate-on-visible />
 </template>
