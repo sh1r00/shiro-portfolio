@@ -238,3 +238,28 @@ main > section:not(.hero-section) {
   content-visibility: auto;
   contain-intrinsic-size: auto 40rem;
 }
+
+/* --- Motion budget: decided on the device, not on its pointer -------------------------------
+   See app/plugins/motion.client.ts. `data-motion="reduced"` means the user asked for less motion
+   (prefers-reduced-motion) or the hardware is genuinely weak (<=4 cores / <=4 GB). Everything else —
+   phones included — keeps the effects. Measured cost of them on a real device: ~30 ms TBT, inside
+   run variance. These rules live here, not in a scoped block: `html[data-motion] .x` is 0-2-1 against
+   the component's `.x[data-v-id]` at 0-2-0, and a scoped `:global(...)` descendant compiles away. */
+html[data-motion="reduced"] .hero-glow-primary,
+html[data-motion="reduced"] .hero-glow-secondary,
+html[data-motion="reduced"] .hero-spotlight,
+html[data-motion="reduced"] .marquee-track {
+  animation: none;
+}
+
+html[data-motion="reduced"] .hero-art-frame,
+html[data-motion="reduced"] .project-card-live-dot,
+html[data-motion="reduced"] .project-card-upcoming-dot {
+  backdrop-filter: none;
+}
+
+/* Promote only where the animation will actually run. */
+html[data-motion="full"] .hero-glow-primary,
+html[data-motion="full"] .hero-glow-secondary {
+  will-change: transform;
+}
