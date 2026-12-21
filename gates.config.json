@@ -68,7 +68,7 @@
   },
   "share": {
     "pagesDir": "app/pages",
-    "marker": "<MSharePanel",
+    "marker": "<MSharePage",
     "exempt": {
       "/": "home — the share control lives on the project cards (MSharePanel inside MProjectCard)",
       "admin": "operator console, never shared",
@@ -78,7 +78,6 @@
       "blog/[slug]": "article — share control to be added (gap)",
       "case-studies": "section index — share control to be added (gap)",
       "case-studies/[slug]": "case study — share control to be added (gap)",
-      "employers": "share control to be added (gap)",
       "method": "share control to be added (gap)",
       "workload": "share control to be added (gap)"
     }

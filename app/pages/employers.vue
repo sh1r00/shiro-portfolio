@@ -74,5 +74,8 @@ useHead(() => ({
       {{ t('hire.clientInstead') }}
       <NuxtLink to="/#contact" class="font-medium text-[var(--md-sys-color-primary)] underline underline-offset-2">{{ t('hire.clientLink') }}</NuxtLink>
     </p>
+    <div class="mt-8">
+      <MSharePage :title="t('hire.metaTitle')" />
+    </div>
   </div>
 </template>
