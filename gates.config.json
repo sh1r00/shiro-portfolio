@@ -1,0 +1,135 @@
+{
+  "sourceDirs": [
+    "app",
+    "shared"
+  ],
+  "localesDir": "i18n/locales",
+  "baseLocale": "en",
+  "links": {
+    "registry": "linkHub.json",
+    "localePrefixes": [
+      "es",
+      "am"
+    ],
+    "exemptPrefixes": [
+      "/api",
+      "/_nuxt",
+      "/brand",
+      "/icons",
+      "/og",
+      "/fonts",
+      "/widget",
+      "/go"
+    ],
+    "exemptExtensions": "png|jpe?g|svg|webp|ico|txt|xml|json|pdf|webmanifest|css|js|mjs",
+    "retired": {}
+  },
+  "secrets": {
+    "names": [],
+    "clientPaths": [
+      "app/",
+      "shared/",
+      "public/",
+      "i18n/"
+    ],
+    "allowPaths": [
+      "scripts/",
+      "docs/",
+      "tests/",
+      ".env.example",
+      "README.md",
+      "AGENTS.md"
+    ]
+  },
+  "density": {
+    "builtDir": ".output/public",
+    "pages": [
+      "/"
+    ],
+    "budgets": {
+      "default": {
+        "words": 1800,
+        "links": 90,
+        "buttons": 24,
+        "h1": 1,
+        "h2": 22
+      }
+    }
+  },
+  "og": {
+    "builtDir": ".output/public",
+    "cardsDir": "og",
+    "fallback": "og-default.png",
+    "exempt": [],
+    "localePrefixes": [
+      "es",
+      "am"
+    ]
+  },
+  "share": {
+    "pagesDir": "app/pages",
+    "marker": "<MSharePanel",
+    "exempt": {}
+  },
+  "surface": {
+    "registry": "shared/security/public-surface.json",
+    "key": "site",
+    "routeDirs": [
+      "server/routes",
+      "server/api"
+    ],
+    "whyMin": 20
+  },
+  "sitemap": {
+    "builtDir": ".output/public",
+    "sitemap": "sitemap.xml",
+    "exempt": {},
+    "localePrefixes": []
+  },
+  "contrast": {
+    "tokensFile": "app/assets/css/material-tokens.css",
+    "pairs": []
+  },
+  "bundle": {
+    "builtDir": ".output/public",
+    "assetsDir": "_nuxt",
+    "maxJsKb": 1200,
+    "maxCssKb": 120
+  },
+  "tiers": {
+    "dirs": {
+      "atoms": "app/components/atoms",
+      "molecules": "app/components/molecules",
+      "organisms": "app/components/organisms"
+    },
+    "prefixes": {
+      "atoms": [
+        "A"
+      ],
+      "molecules": [
+        "M"
+      ],
+      "organisms": [
+        "O"
+      ]
+    },
+    "forbidImportsUp": true
+  },
+  "crawl": {
+    "baseUrl": "https://shiro-portfolio.rasisg.workers.dev",
+    "paths": [
+      "/"
+    ],
+    "sitemap": "sitemap.xml",
+    "robots": true,
+    "requiredHeaders": {},
+    "timeoutMs": 15000
+  },
+  "parity": {
+    "builtDir": ".output/public",
+    "baseUrl": "",
+    "limit": 40,
+    "timeoutMs": 15000,
+    "ignore": []
+  }
+}
