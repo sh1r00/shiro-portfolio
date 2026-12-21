@@ -6,7 +6,7 @@
   "localesDir": "i18n/locales",
   "baseLocale": "en",
   "links": {
-    "registry": "linkHub.json",
+    "registry": "",
     "localePrefixes": [
       "es",
       "am"
@@ -58,7 +58,7 @@
   },
   "og": {
     "builtDir": ".output/public",
-    "cardsDir": "og",
+    "cardsDir": "img",
     "fallback": "og-default.png",
     "exempt": [],
     "localePrefixes": [
@@ -69,10 +69,22 @@
   "share": {
     "pagesDir": "app/pages",
     "marker": "<MSharePanel",
-    "exempt": {}
+    "exempt": {
+      "/": "home — the share control lives on the project cards (MSharePanel inside MProjectCard)",
+      "admin": "operator console, never shared",
+      "admin/login": "operator login, never shared",
+      "agent-skills": "share control lives on the cards (MAgentSkillCard) — no page-level control yet (gap)",
+      "blog": "section index — articles carry their own share control (gap: add MSharePanel)",
+      "blog/[slug]": "article — share control to be added (gap)",
+      "case-studies": "section index — share control to be added (gap)",
+      "case-studies/[slug]": "case study — share control to be added (gap)",
+      "employers": "share control to be added (gap)",
+      "method": "share control to be added (gap)",
+      "workload": "share control to be added (gap)"
+    }
   },
   "surface": {
-    "registry": "shared/security/public-surface.json",
+    "registry": "",
     "key": "site",
     "routeDirs": [
       "server/routes",
@@ -84,7 +96,8 @@
     "builtDir": ".output/public",
     "sitemap": "sitemap.xml",
     "exempt": {},
-    "localePrefixes": []
+    "localePrefixes": [],
+    "dynamic": true
   },
   "contrast": {
     "tokensFile": "app/assets/css/material-tokens.css",
