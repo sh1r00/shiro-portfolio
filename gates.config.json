@@ -72,9 +72,7 @@
     "exempt": {
       "/": "home — the share control lives on the project cards (MSharePanel inside MProjectCard)",
       "admin": "operator console, never shared",
-      "admin/login": "operator login, never shared",
-      "blog/[slug]": "article — share control to be added (gap)",
-      "case-studies/[slug]": "case study — share control to be added (gap)"
+      "admin/login": "operator login, never shared"
     }
   },
   "surface": {

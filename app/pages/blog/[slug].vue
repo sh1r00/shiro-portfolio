@@ -97,6 +97,9 @@ useHead(() => ({
         </li>
       </ul>
     </section>
+    <div class="mt-8">
+      <MSharePage :title="post.title" />
+    </div>
   </article>
 </template>
 

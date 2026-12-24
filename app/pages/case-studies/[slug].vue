@@ -173,6 +173,9 @@ function goBack() {
         </NuxtLink>
       </div>
     </section>
+    <div class="mt-8">
+      <MSharePage :title="cs?.title ?? 'Case study'" />
+    </div>
   </div>
 
 </template>
