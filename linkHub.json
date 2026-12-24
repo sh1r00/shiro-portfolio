@@ -1,0 +1,12 @@
+{
+  "home": "/",
+  "contact": "/#contact",
+  "works": "/#works",
+  "adminLogin": "/admin/login",
+  "agentSkills": "/agent-skills",
+  "blog": "/blog",
+  "caseStudies": "/case-studies",
+  "employers": "/employers",
+  "method": "/method",
+  "workload": "/workload"
+}

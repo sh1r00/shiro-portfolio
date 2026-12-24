@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { links } from '~~/shared/config/links'
 // /method — the page that makes every number on the site checkable.
 //
 // It exists because eight case studies full of figures are worth nothing if the reader cannot find out how
@@ -31,7 +32,7 @@ useHead(() => ({
 <template>
   <article class="mx-auto max-w-3xl px-4 py-10 sm:py-14">
     <nav aria-label="Breadcrumb" class="mb-6 text-sm text-[var(--md-sys-color-on-surface-variant)]">
-      <NuxtLink to="/" class="hover:text-[var(--md-sys-color-primary)]">{{ t('nav.home') }}</NuxtLink>
+      <NuxtLink :to="localePath(links.home)" class="hover:text-[var(--md-sys-color-primary)]">{{ t('nav.home') }}</NuxtLink>
       <span aria-hidden="true"> / </span>
       <span>{{ t('method.crumb') }}</span>
     </nav>
@@ -41,7 +42,7 @@ useHead(() => ({
 
     <p class="mt-8 border-t border-[var(--md-sys-color-outline-variant)] pt-4 text-sm text-[var(--md-sys-color-on-surface-variant)]">
       {{ t('method.footer') }}
-      <NuxtLink to="/case-studies" class="font-semibold text-[var(--md-sys-color-primary)] hover:underline">
+      <NuxtLink :to="localePath(links.caseStudies)" class="font-semibold text-[var(--md-sys-color-primary)] hover:underline">
         {{ t('method.footerLink') }}
       </NuxtLink>
     </p>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { links } from '~~/shared/config/links'
 const { t } = useI18n()
 const darkMode = useDarkModeStore()
 
@@ -37,7 +38,7 @@ function closeMobile() {
     <nav class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8" :aria-label="t('nav.main_label')">
       <div class="flex items-center justify-between h-16">
         <!-- Logo -->
-        <NuxtLink to="/" class="site-brand flex shrink-0 items-center gap-2 font-bold text-xl text-[var(--md-sys-color-on-surface)] hover:text-[var(--md-sys-color-primary)] transition-colors">
+        <NuxtLink :to="localePath(links.home)" class="site-brand flex shrink-0 items-center gap-2 font-bold text-xl text-[var(--md-sys-color-on-surface)] hover:text-[var(--md-sys-color-primary)] transition-colors">
           <AMark :size="28" />
           <span class="bg-gradient-to-r from-[var(--md-sys-color-primary)] to-[var(--md-sys-color-tertiary)] bg-clip-text text-transparent">shiro</span>
         </NuxtLink>

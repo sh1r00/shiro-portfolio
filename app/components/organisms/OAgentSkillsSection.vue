@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { links } from '~~/shared/config/links'
 import catalogue from '~/data/agentSkills.json'
 
 const { t } = useI18n()
@@ -28,7 +29,7 @@ const href = catalogue.marketplaceUrl
 
       <div class="agent-skills-foot">
         <p class="agent-skills-note">{{ t('agentSkills.note') }}</p>
-        <AButton to="/agent-skills" variant="outlined" size="md">{{ t('agentSkills.all') }}</AButton>
+        <AButton :to="localePath(links.agentSkills)" variant="outlined" size="md">{{ t('agentSkills.all') }}</AButton>
       </div>
     </div>
   </section>

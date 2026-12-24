@@ -6,7 +6,7 @@
   "localesDir": "i18n/locales",
   "baseLocale": "en",
   "links": {
-    "registry": "",
+    "registry": "linkHub.json",
     "localePrefixes": [
       "es",
       "am"

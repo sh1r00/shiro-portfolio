@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { links } from '~~/shared/config/links'
 import variants from '~/data/image-variants.json'
 
 const { t } = useI18n()
@@ -77,8 +78,8 @@ const HERO_SIZES_REST = '(max-width: 768px) 46vw, 22vw'
         </h1>
         <p class="hero-subtitle">{{ t('hero.subtitle') }}</p>
         <div class="hero-actions">
-          <AButton v-magnetic to="/#works" variant="filled" size="lg" @click="jumpToSection($event, 'works')">{{ t('hero.cta_works') }} <span aria-hidden="true">↗</span></AButton>
-          <AButton v-magnetic to="/#contact" variant="outlined" size="lg">{{ t('hero.cta_contact') }}</AButton>
+          <AButton v-magnetic :to="localePath(links.works)" variant="filled" size="lg" @click="jumpToSection($event, 'works')">{{ t('hero.cta_works') }} <span aria-hidden="true">↗</span></AButton>
+          <AButton v-magnetic :to="localePath(links.contact)" variant="outlined" size="lg">{{ t('hero.cta_contact') }}</AButton>
         </div>
         <div class="hero-proof" aria-hidden="true">
           <span>Nuxt 4</span>
@@ -90,7 +91,7 @@ const HERO_SIZES_REST = '(max-width: 768px) 46vw, 22vw'
       <div v-parallax="0.12" class="hero-art" aria-label="Selected project previews">
         <NuxtLink
           v-tilt="5"
-          to="/#works"
+          :to="localePath(links.works)"
           class="hero-art-frame"
           :aria-label="t('hero.cta_works')"
           @click="jumpToSection($event, 'works')"
@@ -131,7 +132,7 @@ const HERO_SIZES_REST = '(max-width: 768px) 46vw, 22vw'
       </div>
     </div>
 
-    <NuxtLink to="/#works" class="hero-scroll-cue" :aria-label="t('hero.scroll')" @click="jumpToSection($event, 'works')">
+    <NuxtLink :to="localePath(links.works)" class="hero-scroll-cue" :aria-label="t('hero.scroll')" @click="jumpToSection($event, 'works')">
       <span>{{ t('hero.scroll') }}</span>
       <span class="hero-scroll-cue-chevron" aria-hidden="true">↓</span>
     </NuxtLink>

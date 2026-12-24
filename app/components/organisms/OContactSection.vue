@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { links } from '~~/shared/config/links'
 const { t } = useI18n()
 const toast = useToast()
 
@@ -101,7 +102,7 @@ async function handleSubmit() {
           <p>{{ t('contact.privacy') }}</p>
           <p>
             {{ t('contact.hiringInstead') }}
-            <NuxtLink to="/employers" class="font-medium text-[var(--md-sys-color-primary)] underline underline-offset-2">{{ t('contact.hiringLink') }}</NuxtLink>
+            <NuxtLink :to="localePath(links.employers)" class="font-medium text-[var(--md-sys-color-primary)] underline underline-offset-2">{{ t('contact.hiringLink') }}</NuxtLink>
           </p>
         </div>
       </form>

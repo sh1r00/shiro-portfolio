@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { links } from '~~/shared/config/links'
 import catalogue from '~/data/agentSkills.json'
 
 const { t, locale } = useI18n()
@@ -71,7 +72,7 @@ useHead(() => ({
 <template>
   <div class="packs">
     <header class="packs-hero">
-      <NuxtLink to="/" class="packs-back">← {{ t('agentSkills.landing.back') }}</NuxtLink>
+      <NuxtLink :to="localePath(links.home)" class="packs-back">← {{ t('agentSkills.landing.back') }}</NuxtLink>
       <p class="section-eyebrow">{{ t('agentSkills.landing.kicker') }}</p>
       <h1>{{ t('agentSkills.landing.title') }}</h1>
       <p class="packs-lede">{{ t('agentSkills.landing.subtitle') }}</p>
@@ -110,7 +111,7 @@ useHead(() => ({
       <h2 id="packs-list" class="packs-h2">{{ t('agentSkills.title') }}</h2>
       <p class="packs-bridge">
         {{ t('agentSkills.bridge') }}
-        <NuxtLink to="/#works" class="packs-bridge-link">{{ t('works.live_projects') }} ↓</NuxtLink>
+        <NuxtLink :to="localePath(links.works)" class="packs-bridge-link">{{ t('works.live_projects') }} ↓</NuxtLink>
       </p>
       <div class="packs-grid">
         <MAgentSkillCard

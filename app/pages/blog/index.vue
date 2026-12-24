@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { links } from '~~/shared/config/links'
 import { blogPosts } from '~/data/blogPosts'
 
 const siteUrl = useRuntimeConfig().public.siteUrl
@@ -34,7 +35,7 @@ const posts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date))
     <header class="blog-hero">
       <nav class="crumbs" aria-label="Breadcrumb">
         <ol>
-          <li><NuxtLink to="/">Home</NuxtLink></li>
+          <li><NuxtLink :to="localePath(links.home)">Home</NuxtLink></li>
           <li aria-hidden="true">/</li>
           <li><span aria-current="page">Blog</span></li>
         </ol>

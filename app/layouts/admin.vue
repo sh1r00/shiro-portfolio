@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { links } from '~~/shared/config/links'
 const admin = useAdmin()
 const router = useRouter()
 const darkMode = useDarkModeStore()
@@ -28,7 +29,7 @@ async function handleLogout() {
           >
             <AIcon :name="darkMode.isDark ? 'light_mode' : 'dark_mode'" size="sm" />
           </button>
-          <NuxtLink to="/" class="text-sm text-[var(--md-sys-color-primary)] hover:underline">View site</NuxtLink>
+          <NuxtLink :to="localePath(links.home)" class="text-sm text-[var(--md-sys-color-primary)] hover:underline">View site</NuxtLink>
           <AButton variant="outlined" size="sm" @click="handleLogout">Logout</AButton>
         </div>
       </div>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { links } from '~~/shared/config/links'
 const { t } = useI18n()
 const currentYear = new Date().getFullYear()
 </script>
@@ -21,7 +22,7 @@ const currentYear = new Date().getFullYear()
         <!-- Center -->
         <div class="text-center">
           <nav class="mb-2 flex items-center justify-center gap-4 text-sm" :aria-label="t('nav.main_label')">
-            <NuxtLink to="/agent-skills" class="inline-flex min-h-6 items-center font-semibold text-[var(--md-sys-color-primary)] hover:underline">
+            <NuxtLink :to="localePath(links.agentSkills)" class="inline-flex min-h-6 items-center font-semibold text-[var(--md-sys-color-primary)] hover:underline">
               {{ t('nav.agentSkills') }}
             </NuxtLink>
             <button
@@ -31,10 +32,10 @@ const currentYear = new Date().getFullYear()
             >
               {{ t('consent.reopen') }}
             </button>
-            <NuxtLink to="/employers" class="inline-flex min-h-6 items-center text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-primary)]">
+            <NuxtLink :to="localePath(links.employers)" class="inline-flex min-h-6 items-center text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-primary)]">
               {{ t('footer.hire') }}
             </NuxtLink>
-            <NuxtLink to="/workload" class="inline-flex min-h-6 items-center text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-primary)]">
+            <NuxtLink :to="localePath(links.workload)" class="inline-flex min-h-6 items-center text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-primary)]">
               Status
             </NuxtLink>
           </nav>
@@ -51,7 +52,7 @@ const currentYear = new Date().getFullYear()
           <a href="mailto:rasisg@gmail.com" class="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-primary)] transition-colors" aria-label="Email">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
           </a>
-          <NuxtLink to="/admin/login" class="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-primary)] transition-colors opacity-60 hover:opacity-100" aria-label="Admin">
+          <NuxtLink :to="localePath(links.adminLogin)" class="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-primary)] transition-colors opacity-60 hover:opacity-100" aria-label="Admin">
             <AIcon name="settings" size="sm" />
           </NuxtLink>
         </div>

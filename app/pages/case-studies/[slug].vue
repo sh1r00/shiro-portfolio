@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { links } from '~~/shared/config/links'
 import { caseStudies, caseStudyBySlug } from '~/data/caseStudies'
 import { caseStudyBodies } from '~/data/caseStudyBodies'
 import { renderMarkdown } from '~/utils/renderMarkdown'
@@ -101,9 +102,9 @@ function goBack() {
     <header class="cs-hero">
       <nav class="cs-crumbs" aria-label="Breadcrumb">
         <ol>
-          <li><NuxtLink to="/">Home</NuxtLink></li>
+          <li><NuxtLink :to="localePath(links.home)">Home</NuxtLink></li>
           <li aria-hidden="true">/</li>
-          <li><NuxtLink to="/case-studies">Case studies</NuxtLink></li>
+          <li><NuxtLink :to="localePath(links.caseStudies)">Case studies</NuxtLink></li>
           <li aria-hidden="true">/</li>
           <li><span aria-current="page">{{ cs.title }}</span></li>
         </ol>
@@ -128,7 +129,7 @@ function goBack() {
 
     <p class="cs-section text-sm text-[var(--md-sys-color-on-surface-variant)]">
       {{ t('caseStudies.methodNote') }}
-      <NuxtLink to="/method" class="font-semibold text-[var(--md-sys-color-primary)] hover:underline">
+      <NuxtLink :to="localePath(links.method)" class="font-semibold text-[var(--md-sys-color-primary)] hover:underline">
         {{ t('caseStudies.methodLink') }}
       </NuxtLink>
     </p>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { links } from '~~/shared/config/links'
 interface WorkloadResult {
   title: string
   url: string
@@ -46,7 +47,7 @@ function hostname(url: string) {
 <template>
   <div class="workload">
     <header class="workload-head">
-      <NuxtLink to="/" class="workload-back">← Back to portfolio</NuxtLink>
+      <NuxtLink :to="localePath(links.home)" class="workload-back">← Back to portfolio</NuxtLink>
       <p class="workload-kicker">LIVE WORKLOAD</p>
       <h1>Site status</h1>
       <p class="workload-sub">

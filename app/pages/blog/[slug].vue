@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { links } from '~~/shared/config/links'
 import { blogPosts, blogPostBySlug } from '~/data/blogPosts'
 import { renderMarkdown } from '~/utils/renderMarkdown'
 
@@ -62,9 +63,9 @@ useHead(() => ({
   <article v-if="post" class="post" lang="en">
     <nav class="crumbs" aria-label="Breadcrumb">
       <ol>
-        <li><NuxtLink to="/">Home</NuxtLink></li>
+        <li><NuxtLink :to="localePath(links.home)">Home</NuxtLink></li>
         <li aria-hidden="true">/</li>
-        <li><NuxtLink to="/blog">Blog</NuxtLink></li>
+        <li><NuxtLink :to="localePath(links.blog)">Blog</NuxtLink></li>
         <li aria-hidden="true">/</li>
         <li><span aria-current="page">{{ post.title }}</span></li>
       </ol>

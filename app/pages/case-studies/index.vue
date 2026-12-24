@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { links } from '~~/shared/config/links'
 import { caseStudies } from '~/data/caseStudies'
 
 const { t } = useI18n()
@@ -26,7 +27,7 @@ useHead(() => ({
 <template>
   <div class="blog">
     <header class="blog-hero">
-      <NuxtLink to="/" class="blog-back">← Back to home</NuxtLink>
+      <NuxtLink :to="localePath(links.home)" class="blog-back">← Back to home</NuxtLink>
       <p class="blog-kicker">{{ t('caseStudies.kicker') }}</p>
       <h1 class="blog-title">Case studies</h1>
       <p class="blog-subtitle">

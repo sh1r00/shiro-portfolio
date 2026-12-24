@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { links } from '~~/shared/config/links'
 // /employers — the page the QR code on the resume points to, for hiring managers.
 //
 // Was /hire until 2026-12-12. The audience is specifically people who hire developers into a team;
@@ -72,7 +73,7 @@ useHead(() => ({
          clients the other way. Without both halves the split only works one way round. -->
     <p class="pb-4 text-sm text-[var(--md-sys-color-on-surface-variant)]">
       {{ t('hire.clientInstead') }}
-      <NuxtLink to="/#contact" class="font-medium text-[var(--md-sys-color-primary)] underline underline-offset-2">{{ t('hire.clientLink') }}</NuxtLink>
+      <NuxtLink :to="localePath(links.contact)" class="font-medium text-[var(--md-sys-color-primary)] underline underline-offset-2">{{ t('hire.clientLink') }}</NuxtLink>
     </p>
     <div class="mt-8">
       <MSharePage :title="t('hire.metaTitle')" />
