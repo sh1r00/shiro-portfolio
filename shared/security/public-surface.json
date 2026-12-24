@@ -1,0 +1,143 @@
+{
+  "site": [
+    {
+      "route": "/robots.txt",
+      "file": "server/routes/robots.txt.ts",
+      "level": "public",
+      "why": "crawler controls + the sitemap pointer — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/sitemap.xml",
+      "file": "server/routes/sitemap.xml.ts",
+      "level": "public",
+      "why": "the sitemap, generated per request from the content — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/uploads/*",
+      "file": "server/routes/uploads/[...path].get.ts",
+      "level": "public",
+      "why": "uploaded project images served read-only by path — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/content",
+      "file": "server/api/content.get.ts",
+      "level": "public",
+      "why": "published portfolio content, read-only — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/works",
+      "file": "server/api/works.get.ts",
+      "level": "public",
+      "why": "the works list, read-only — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/workload",
+      "file": "server/api/workload.get.ts",
+      "level": "public",
+      "why": "workload figures, read-only — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/contact",
+      "file": "server/api/contact.post.ts",
+      "level": "public",
+      "why": "contact form intake, rate-limited and validated — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/analytics/beacon",
+      "file": "server/api/analytics/beacon.post.ts",
+      "level": "public",
+      "why": "first-party pageview beacon, no identity — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/analytics/collect",
+      "file": "server/api/analytics/collect.post.ts",
+      "level": "public",
+      "why": "first-party event collection, no identity — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/analytics/consent",
+      "file": "server/api/analytics/consent.post.ts",
+      "level": "public",
+      "why": "cookie-consent record, no identity — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/analytics/ingest",
+      "file": "server/api/analytics/ingest.post.ts",
+      "level": "secret",
+      "why": "server-to-server ingestion behind a per-site shared secret — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/admin/login",
+      "file": "server/api/admin/login.post.ts",
+      "level": "public",
+      "why": "sign-in endpoint: validates the password and sets the session cookie — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/admin/logout",
+      "file": "server/api/admin/logout.post.ts",
+      "level": "public",
+      "why": "clears the session cookie; idempotent by design — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/admin/session",
+      "file": "server/api/admin/session.get.ts",
+      "level": "public",
+      "why": "reports whether the caller has a valid session, nothing else — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/admin/analytics",
+      "file": "server/api/admin/analytics.get.ts",
+      "level": "admin",
+      "why": "admin analytics read behind requireAdmin — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/admin/content",
+      "file": "server/api/admin/content.get.ts",
+      "level": "admin",
+      "why": "admin content read behind requireAdmin — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/admin/content",
+      "file": "server/api/admin/content.put.ts",
+      "level": "admin",
+      "why": "admin content write behind requireAdmin — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/admin/inquiries",
+      "file": "server/api/admin/inquiries.get.ts",
+      "level": "admin",
+      "why": "contact inquiries behind requireAdmin — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/admin/items",
+      "file": "server/api/admin/items.get.ts",
+      "level": "admin",
+      "why": "admin items list behind requireAdmin — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/admin/items",
+      "file": "server/api/admin/items.post.ts",
+      "level": "admin",
+      "why": "admin item create behind requireAdmin — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/admin/items/[id]",
+      "file": "server/api/admin/items/[id].delete.ts",
+      "level": "admin",
+      "why": "admin item delete behind requireAdmin — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/admin/items/[id]",
+      "file": "server/api/admin/items/[id].put.ts",
+      "level": "admin",
+      "why": "admin item update behind requireAdmin — declared here so a public surface is a decision, not a default."
+    },
+    {
+      "route": "/api/admin/upload",
+      "file": "server/api/admin/upload.post.ts",
+      "level": "admin",
+      "why": "admin image upload behind requireAdmin — declared here so a public surface is a decision, not a default."
+    }
+  ],
+  "api": []
+}

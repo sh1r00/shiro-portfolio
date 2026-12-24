@@ -76,7 +76,7 @@
     }
   },
   "surface": {
-    "registry": "",
+    "registry": "shared/security/public-surface.json",
     "key": "site",
     "routeDirs": [
       "server/routes",
@@ -136,5 +136,29 @@
     "limit": 40,
     "timeoutMs": 15000,
     "ignore": []
+  },
+  "security": {
+    "registry": "shared/security/public-surface.json",
+    "keys": {
+      "site": "site",
+      "api": "api"
+    },
+    "siteDirs": [
+      "server/routes",
+      "server/api"
+    ],
+    "apiRouteDirs": [],
+    "apiRouteSuffix": "routes.js",
+    "apiHeadersModule": "",
+    "headersFile": "",
+    "headerNames": [],
+    "csp": {
+      "mustStart": "",
+      "forbid": [],
+      "wildcard": false
+    },
+    "permissionsDeny": [],
+    "permissionsAllow": [],
+    "whyMin": 20
   }
 }
