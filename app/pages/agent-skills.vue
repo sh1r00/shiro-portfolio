@@ -155,6 +155,9 @@ useHead(() => ({
     <section class="packs-inquiry">
       <MInquiryForm :email="catalogue.inquiryEmail" />
     </section>
+    <div class="mt-8">
+      <MSharePage title="Agent skills — Ras Mikael" />
+    </div>
   </div>
 </template>
 

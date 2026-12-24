@@ -58,6 +58,9 @@ const posts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date))
         <span class="blog-card-link">Read it ↗</span>
       </NuxtLink>
     </div>
+    <div class="mt-8">
+      <MSharePage title="Blog — Ras Mikael" />
+    </div>
   </div>
 </template>
 

@@ -76,6 +76,9 @@ function hostname(url: string) {
         <span class="workload-ms">{{ r.ms }}ms</span>
       </li>
     </ul>
+    <div class="mt-8">
+      <MSharePage title="Workload — Ras Mikael" />
+    </div>
   </div>
 </template>
 

@@ -43,6 +43,9 @@ useHead(() => ({
         <span class="blog-card-link">{{ t('caseStudies.readLink') }}</span>
       </NuxtLink>
     </div>
+    <div class="mt-8">
+      <MSharePage title="Case studies — Ras Mikael" />
+    </div>
   </div>
 </template>
 

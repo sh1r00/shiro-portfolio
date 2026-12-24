@@ -45,6 +45,9 @@ useHead(() => ({
         {{ t('method.footerLink') }}
       </NuxtLink>
     </p>
+    <div class="mt-8">
+      <MSharePage title="Method — Ras Mikael" />
+    </div>
   </article>
 </template>
 

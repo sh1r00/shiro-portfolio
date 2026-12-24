@@ -73,13 +73,8 @@
       "/": "home — the share control lives on the project cards (MSharePanel inside MProjectCard)",
       "admin": "operator console, never shared",
       "admin/login": "operator login, never shared",
-      "agent-skills": "share control lives on the cards (MAgentSkillCard) — no page-level control yet (gap)",
-      "blog": "section index — articles carry their own share control (gap: add MSharePanel)",
       "blog/[slug]": "article — share control to be added (gap)",
-      "case-studies": "section index — share control to be added (gap)",
-      "case-studies/[slug]": "case study — share control to be added (gap)",
-      "method": "share control to be added (gap)",
-      "workload": "share control to be added (gap)"
+      "case-studies/[slug]": "case study — share control to be added (gap)"
     }
   },
   "surface": {
