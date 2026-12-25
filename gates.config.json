@@ -25,7 +25,13 @@
     "retired": {}
   },
   "secrets": {
-    "names": [],
+    "names": [
+      "TURSO_AUTH_TOKEN",
+      "NUXT_ADMIN_SECRET",
+      "NUXT_ADMIN_PASSWORD",
+      "R2_SECRET_ACCESS_KEY",
+      "R2_ACCESS_KEY_ID"
+    ],
     "clientPaths": [
       "app/",
       "shared/",
@@ -33,9 +39,11 @@
       "i18n/"
     ],
     "allowPaths": [
+      "server/",
       "scripts/",
       "docs/",
       "tests/",
+      "specs/",
       ".env.example",
       "README.md",
       "AGENTS.md"
@@ -93,7 +101,99 @@
   },
   "contrast": {
     "tokensFile": "app/assets/css/material-tokens.css",
-    "pairs": []
+    "tokenPrefix": "--md-sys-color-",
+    "pairs": [
+      [
+        "on-surface",
+        "surface",
+        4.5,
+        "body text"
+      ],
+      [
+        "on-surface-variant",
+        "surface",
+        4.5,
+        "secondary text"
+      ],
+      [
+        "on-surface-variant",
+        "surface-container",
+        4.5,
+        "secondary text on container"
+      ],
+      [
+        "on-surface",
+        "surface-container-high",
+        4.5,
+        "body text on raised container"
+      ],
+      [
+        "on-primary",
+        "primary",
+        4.5,
+        "primary button label"
+      ],
+      [
+        "on-secondary",
+        "secondary",
+        4.5,
+        "secondary label"
+      ],
+      [
+        "on-tertiary",
+        "tertiary",
+        4.5,
+        "tertiary label"
+      ],
+      [
+        "on-error",
+        "error",
+        4.5,
+        "error label"
+      ],
+      [
+        "on-primary-container",
+        "primary-container",
+        4.5,
+        "primary chip"
+      ],
+      [
+        "on-secondary-container",
+        "secondary-container",
+        4.5,
+        "secondary chip"
+      ],
+      [
+        "on-tertiary-container",
+        "tertiary-container",
+        4.5,
+        "tertiary chip"
+      ],
+      [
+        "on-error-container",
+        "error-container",
+        4.5,
+        "error panel"
+      ],
+      [
+        "primary",
+        "surface",
+        4.5,
+        "link / accent text on page"
+      ],
+      [
+        "outline",
+        "surface",
+        3.0,
+        "UI boundary"
+      ],
+      [
+        "outline-variant",
+        "surface",
+        1.2,
+        "decorative hairline (informational)"
+      ]
+    ]
   },
   "bundle": {
     "builtDir": ".output/public",
