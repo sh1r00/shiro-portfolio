@@ -88,55 +88,64 @@
       "route": "/api/admin/analytics",
       "file": "server/api/admin/analytics.get.ts",
       "level": "admin",
-      "why": "admin analytics read behind requireAdmin — declared here so a public surface is a decision, not a default."
+      "why": "admin analytics read behind requireAdmin — declared here so a public surface is a decision, not a default.",
+      "guard": "requireAdmin"
     },
     {
       "route": "/api/admin/content",
       "file": "server/api/admin/content.get.ts",
       "level": "admin",
-      "why": "admin content read behind requireAdmin — declared here so a public surface is a decision, not a default."
+      "why": "admin content read behind requireAdmin — declared here so a public surface is a decision, not a default.",
+      "guard": "requireAdmin"
     },
     {
       "route": "/api/admin/content",
       "file": "server/api/admin/content.put.ts",
       "level": "admin",
-      "why": "admin content write behind requireAdmin — declared here so a public surface is a decision, not a default."
+      "why": "admin content write behind requireAdmin — declared here so a public surface is a decision, not a default.",
+      "guard": "requireAdmin"
     },
     {
       "route": "/api/admin/inquiries",
       "file": "server/api/admin/inquiries.get.ts",
       "level": "admin",
-      "why": "contact inquiries behind requireAdmin — declared here so a public surface is a decision, not a default."
+      "why": "contact inquiries behind requireAdmin — declared here so a public surface is a decision, not a default.",
+      "guard": "requireAdmin"
     },
     {
       "route": "/api/admin/items",
       "file": "server/api/admin/items.get.ts",
       "level": "admin",
-      "why": "admin items list behind requireAdmin — declared here so a public surface is a decision, not a default."
+      "why": "admin items list behind requireAdmin — declared here so a public surface is a decision, not a default.",
+      "guard": "requireAdmin"
     },
     {
       "route": "/api/admin/items",
       "file": "server/api/admin/items.post.ts",
       "level": "admin",
-      "why": "admin item create behind requireAdmin — declared here so a public surface is a decision, not a default."
+      "why": "admin item create behind requireAdmin — declared here so a public surface is a decision, not a default.",
+      "guard": "requireAdmin"
     },
     {
       "route": "/api/admin/items/[id]",
       "file": "server/api/admin/items/[id].delete.ts",
       "level": "admin",
-      "why": "admin item delete behind requireAdmin — declared here so a public surface is a decision, not a default."
+      "why": "admin item delete behind requireAdmin — declared here so a public surface is a decision, not a default.",
+      "guard": "requireAdmin"
     },
     {
       "route": "/api/admin/items/[id]",
       "file": "server/api/admin/items/[id].put.ts",
       "level": "admin",
-      "why": "admin item update behind requireAdmin — declared here so a public surface is a decision, not a default."
+      "why": "admin item update behind requireAdmin — declared here so a public surface is a decision, not a default.",
+      "guard": "requireAdmin"
     },
     {
       "route": "/api/admin/upload",
       "file": "server/api/admin/upload.post.ts",
       "level": "admin",
-      "why": "admin image upload behind requireAdmin — declared here so a public surface is a decision, not a default."
+      "why": "admin image upload behind requireAdmin — declared here so a public surface is a decision, not a default.",
+      "guard": "requireAdmin"
     }
   ],
   "api": []
