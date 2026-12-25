@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { links } from '~~/shared/config/links'
+
+const localePath = useLocalePath()
 import variants from '~/data/image-variants.json'
 
 const { t } = useI18n()

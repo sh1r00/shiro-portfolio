@@ -232,8 +232,8 @@
   },
   "parity": {
     "builtDir": ".output/public",
-    "baseUrl": "",
-    "limit": 40,
+    "baseUrl": "https://shiro-portfolio.rasisg.workers.dev",
+    "limit": 25,
     "timeoutMs": 15000,
     "ignore": []
   },

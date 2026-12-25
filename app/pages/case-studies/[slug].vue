@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { links } from '~~/shared/config/links'
+
+const localePath = useLocalePath()
 import { caseStudies, caseStudyBySlug } from '~/data/caseStudies'
 import { caseStudyBodies } from '~/data/caseStudyBodies'
 import { renderMarkdown } from '~/utils/renderMarkdown'

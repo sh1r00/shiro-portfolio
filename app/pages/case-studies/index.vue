@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { links } from '~~/shared/config/links'
+
+const localePath = useLocalePath()
 import { caseStudies } from '~/data/caseStudies'
 
 const { t } = useI18n()

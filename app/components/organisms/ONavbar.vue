@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { links } from '~~/shared/config/links'
+
+const localePath = useLocalePath()
 const { t } = useI18n()
 const darkMode = useDarkModeStore()
 

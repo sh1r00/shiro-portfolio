@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { links } from '~~/shared/config/links'
+
+const localePath = useLocalePath()
 // /employers — the page the QR code on the resume points to, for hiring managers.
 //
 // Was /hire until 2026-12-12. The audience is specifically people who hire developers into a team;

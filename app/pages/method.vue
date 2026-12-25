@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { links } from '~~/shared/config/links'
+
+const localePath = useLocalePath()
 // /method — the page that makes every number on the site checkable.
 //
 // It exists because eight case studies full of figures are worth nothing if the reader cannot find out how

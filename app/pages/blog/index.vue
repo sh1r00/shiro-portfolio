@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { links } from '~~/shared/config/links'
+
+const localePath = useLocalePath()
 import { blogPosts } from '~/data/blogPosts'
 
 const siteUrl = useRuntimeConfig().public.siteUrl
